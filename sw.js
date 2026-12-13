@@ -1,12 +1,12 @@
 // The Clearing — service worker, v2.3.32: document is network-first (updates land on the first open after a push); assets stay stale-while-revalidate.
 // Cache name MUST change with every app version.
-const CACHE = "clearing-v2.3.82";
+const CACHE = "clearing-v2.3.83";
 const SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "icon-192.png",
-  "icon-512.png",
+  "icon-192.png?v=2383",
+  "icon-512.png?v=2383",
   "maplibre/maplibre-gl.js",
   "maplibre/maplibre-gl.css",
   "tiles/12/639/1403.png",
