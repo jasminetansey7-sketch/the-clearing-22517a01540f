@@ -1,4 +1,4 @@
-// The Clearing — service worker, v2.3.88: document is network-first
+// The Clearing — service worker, v2.3.89: document is network-first
 // with a 3s timeout (updates land on the first open after a push; a
 // flaky connection falls back to the cached copy instead of hanging).
 // Map tiles, glyph fonts and the MapLibre library live in a persistent
@@ -6,7 +6,7 @@
 // them; on the first install they are copied across from the old
 // single cache. Install is tolerant: one missing file cannot kill it.
 // Cache name MUST change with every app version.
-const CACHE = "clearing-v2.3.88";
+const CACHE = "clearing-v2.3.89";
 const ASSETS = "clearing-assets-v1";
 const SHELL = [
   "./",
