@@ -1,12 +1,21 @@
-// The Clearing — service worker, v2.3.32: document is network-first (updates land on the first open after a push); assets stay stale-while-revalidate.
+// The Clearing — service worker, v2.3.88: document is network-first
+// with a 3s timeout (updates land on the first open after a push; a
+// flaky connection falls back to the cached copy instead of hanging).
+// Map tiles, glyph fonts and the MapLibre library live in a persistent
+// cache that survives version bumps, so updates no longer re-download
+// them; on the first install they are copied across from the old
+// single cache. Install is tolerant: one missing file cannot kill it.
 // Cache name MUST change with every app version.
-const CACHE = "clearing-v2.3.87";
+const CACHE = "clearing-v2.3.88";
+const ASSETS = "clearing-assets-v1";
 const SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "icon-192-v2384.png",
-  "icon-512-v2384.png",
+  "icon-512-v2384.png"
+];
+const ASSET_FILES = [
   "maplibre/maplibre-gl.js",
   "maplibre/maplibre-gl.css",
   "tiles/12/639/1403.png",
@@ -168,16 +177,33 @@ const SHELL = [
   "fonts/Noto Sans Regular/256-511.pbf"
 ];
 
+function isAsset(url) {
+  return /\/(tiles|fonts|maplibre)\//.test(url.pathname);
+}
+
+async function fillCache(name, files) {
+  const cache = await caches.open(name);
+  await Promise.allSettled(files.map(async (f) => {
+    if (await cache.match(f)) return;
+    // Reuse a copy from an older cache instead of re-downloading.
+    const existing = await caches.match(f);
+    if (existing) { await cache.put(f, existing); return; }
+    await cache.add(f);
+  }));
+}
+
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+    Promise.allSettled([fillCache(CACHE, SHELL), fillCache(ASSETS, ASSET_FILES)])
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== CACHE && k !== ASSETS).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -192,20 +218,29 @@ self.addEventListener("fetch", (e) => {
   const isDocument = e.request.mode === "navigate"
     || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
   if (isDocument) {
-    // v2.3.29: network-first for the document — a pushed update shows
-    // on the FIRST open after the push, not the second. Offline, the
-    // cached copy is served instead.
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(e.request))
-    );
+    e.respondWith((async () => {
+      const cached = await caches.match(e.request);
+      const network = fetch(e.request).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      });
+      try {
+        // Race the network against 3s: on a slow connection the cached
+        // copy opens the app at once, and the late response still
+        // refreshes the cache for next time.
+        return await Promise.race([
+          network,
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error("document timeout")), 3000))
+        ]);
+      } catch (err) {
+        if (cached) return cached;
+        return network; // first open, nothing cached: wait properly
+      }
+    })());
     return;
   }
   e.respondWith(
@@ -214,7 +249,8 @@ self.addEventListener("fetch", (e) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
+            caches.open(isAsset(url) ? ASSETS : CACHE)
+              .then((c) => c.put(e.request, copy));
           }
           return res;
         })
