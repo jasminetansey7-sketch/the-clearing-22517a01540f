@@ -9,7 +9,7 @@
 <!-- MapLibre loads lazily on first Map open (v2.3.88); it stays in
      the service-worker cache, so the map still works offline. -->
 <!--
-  The Clearing — Jasmine's personal app, v2.3.93 (Skadi reskin — deep midnight navy, glacial ice, silver and antique gold; folder tiles: Land, Astrology, Divination, Diary, Focus; Deck collection lives under Divination; forest-clearing photo background (embedded JPEG, soft cream veil over it); English glosses beside Korean Saju names; document-level drag — no pointer capture, mouse/arrange drags start on movement, touch holds to lift; header on the home page only; tile colours from the picker — tap a tile in Arrange tiles, hold one on the home grid; 8th palette swatch Teal, a muted teal from her wool (was Mossy — too close to Moss); hero rebuilt from scratch — thin gold inset frame, centred display title, small-caps date, no Sync button in the header; hero lines: year/month/day element+animal, Sun+Moon with drawn icons, personal day/card/rune; Sky is one page now — Sun, Moon, Tides, Night Sky, Solar System (see v2.3.54); folder-tab switches replace history, and Home goes straight home; tarot pictures removed in v2.3.14 (RWS deck, keywords and meanings stay — file back under 500 KB); Saju rewritten in plain beginner English in v2.3.16 — pillars with personality lines, ten gods in plain words, balance, spirit stars, life-stages & sounds, clashes, luck pillars without ratings, notes with why-it's-interesting; The Pantheon added in v2.3.15 (16 deities she honours); Pantheon detail pages in v2.3.18 (picture + correspondences per deity; drawn line motifs for the four without a free picture; statue and altar marks removed — all statues are on the altar by default); icon bar below the hero (v2.3.17, after Theo's Hearth app) — one circular icon per tile, each tile's own drawn line icon, in tile order, tapping opens that tile's view, home page only). Saju restyled in v2.3.19 (separated cards, type hierarchy, element accents, luck timeline — text unchanged); Deck collection +13 decks from the Nov 26 check-in (27 total); tap highlight removed — pressed elements darken instead of flashing blue; new Pebble tile colour (warm dark grey, cream text; saved assignments for the colour it replaces migrate); Pantheon hint now 'Tap to open ›' (no pronoun). Card system in v2.3.20: the Saju hierarchy (view titles with a gold rule, panel headings with a gold underline, place cards, rune cards, tarot browse cards, deck status and field-group accents) carried across the whole app — text unchanged; Saju itself byte-identical. v2.3.27: fixed tile colours and order (Jasmine's own arrangement) with a one-time migration so saved docs show it; the colour picker and reordering still work and save at once. v2.3.28: cabinet gains Essential oils, Incense & resin, and a gold ★ Favourites tab; Tools removed; Weather tile Teal (she remembered Teal); Plum, Bark, and Moss darkened (Plum now cream text); tree-branch borders flank the hero header. v2.3.29: home tile icons bigger (64px, was 38px) so they fill the tall tiles better on phone; Focus, Diary, Mantra, and Sky are title-only on the home grid; phone rows pack edge to edge (Divination spans 4, Astrology spans 2 on phone). v2.3.30: the hero's "Arrange tiles" button is removed at Jasmine's ask; arrange mode stays in the code (guarded listener), unreachable, so it can be restored later. Follow-up: hero personal line breaks after the personal day number so the rune never dangles; colour-picker help now says long-press (Arrange tiles is gone); Log today's rune/card saves at once and the button shows it is logged once done. v2.3.31: Weather view redesigned — today is a large banner with a big drawn doodle of the day's weather plus its numbers, the following days stay a list with a small doodle per day; weather_code added to the forecast fetch. Hero lines break at real <br>s (year · month / day on its own row; Sun / Moon on its own row) so nothing splits mid-phrase on her phone, with nowrap phrases and 12px hero lines on phones. Sky view tidied with doodle rows, clean sub-lines, zodiac and planet glyphs. Numerology tab gains a 'Look up a number' area. Home footer removed — the Sync view is reached from a quiet text link at the bottom of the home page, and the Sync view gains Export/Import backup buttons. Divination renamed 'Divination & Guides' (tile title only; tabs and subtitle unchanged). Mythology tab gains sub-tabs — Story of the day (default), Pantheon, Stories (seeded list + Your own entries). v2.3.32: Pantheon detail pages swap in the 16 approved cameo portraits (one per deity, ~400px q70, rune-free) with a subtle colour hint from each portrait on its page (portrait frame, title rule, panel bars); the 12 historical pictures and 4 drawn motifs are replaced (the motif code stays, unused by deities). v2.3.33: home tiles gain a large faded watermark of each tile's own drawn icon (Theo's Hearth look, in her style — soft brown line art, subtle); the bottom-right tile motifs are retired. Sky pillar rows swap the generic columns doodle for a small drawn doodle of that pillar's animal (all 12 zodiac animals). v2.3.34: home-screen icons become maskable ("any maskable" in the manifest) and are recomposed for the maskable safe zone — the scene is scaled to 85% and centred on a canvas extended with its own edge pixels, so the stump and ferns survive the launcher crop. v2.3.35: the Diary view becomes tap-to-answer like the Diary space — Weather (10 buttons), Mood (5), Body (5: Rough, Low, Okay, Good, Strong), each with a small optional note; the two writing fields stay; tapping a button saves at once. v2.3.36: Deck Collection moves before Mythology in the Divination & Guides tab list (Tarot, Runes, Deck Collection, Mythology) — tab order and tile subtitle only; Tarot stays the default tab and no tab content changes. The label is now "Deck Collection" (capital C) everywhere it is shown. v2.3.37: a reload reopens the page she was on — the history entry's state is read back at boot, so a refresh keeps her place (a folder tab, a deity page); a fresh open still lands on home. v2.3.38: the Diary gains a Cycle tab — a menstrual cycle tracker: log period dates on a clean month calendar (no moon phases), predictions from her own logged cycles only, PMS symptoms for today, and today's phase only — never facts about other phases. v2.3.39: the Focus view becomes a daily to-do list — add things, tap one to make it your focus, ✓ when it's done (it disappears), ↑ ↓ to reorder; unfinished items carry to the next day, nothing auto-clears. v2.3.40: the card of the day and the rune of the day are pulled by her first — the hero, Tarot and Runes views show a pull button until she taps it; the pick is still the same date-hash draw, and a pull is remembered for the day. v2.3.41: the Focus view gains a History tab — finished and removed tasks are saved by day instead of disappearing; a not-done one can be brought back to Today's list. v2.3.42: the Mythology section gains a Creatures sub-tab — 13 creatures in Local and General sections, each with its approved cameo portrait and a detail page like the Pantheon pages; a reload on a creature page restores it. v2.3.43: the Divination & Guides section gains an Animal Medicine tab — 14 animals in Jasmine's order, each with its approved cameo portrait and a detail page like the Pantheon pages; a reload on an animal page restores it. v2.3.44: the duplicate 'current' pill in the Saju luck-pillars timeline is dropped at Jasmine's ask — the 乙巳 chapter keeps its highlight and its 'current (changed 22 April 2026)' wording. v2.3.44 also fixes the Mantra save: adding or deleting a mantra now saves immediately (saveNow), so it is never lost if the app is closed quickly. v2.3.45: the deity, creature, and animal lists are now alphabetical — the Pantheon and Animal Medicine in A-to-Z order, the Creatures kept in their Local and General sections, alphabetical within each. v2.3.46: the 707 Map is rebuilt on MapLibre with the offline tile set — the surveyed posts as tappable dots with their numbers, trails that light their posts gold (no lines drawn), the gold home pin, and a live-location dot; it works fully offline after the first load. The Loops, Alternatives, and Entrances lists from the old sketch map are gone with it. v2.3.47: the Animal Medicine Raven entry is reframed to the Norse telling — Odin's ravens Huginn and Muninn — with the new square portrait, and the Coast Salish telling moves to the Raven Log; tapping the map no longer yanks you down to the Spots box, and tapping a trail or a post no longer snaps the page. v2.3.48: tapping a trail now moves the map to frame that trail, so its gold posts are on screen; tapping the trail again to clear it leaves the map where it is. No trail lines are drawn. v2.3.49: Walk to a post — tap a post, tap Walk here, and the app guides you post to post along the trails from where you are, with the direction, the distance, and an estimated time; the destination and the next post stay gold, and the map follows you. No trail lines are drawn. v2.3.50: Tarot leaves the Astrology folder — it already lives in Divination & Guides, so Astrology is now Saju, Birth Charts, Numerology; a saved state pointing at Astrology's Tarot tab opens Saju instead. v2.3.51: Astrology gains Western and Vedic tabs — her whole-sign Western chart and her Vedic chart as study pages in the Saju style, drawn from Birth Charts; Birth Charts becomes a quick-reference sheet — two placements tables (with Chiron), the aspects the source names, stelliums, a Worth-noticing list, five numerology numbers, and the Day Master line. v2.3.52: the Weather view's Today banner becomes a rich current-conditions panel — current temperature, feels like, wind with gusts and direction, humidity, dew point, visibility, UV index, barometer (pressure_msl) with a 3-hour trend, an hourly temperature curve, and rain/wind/humidity rings, all from one Open-Meteo call; the days ahead are unchanged. v2.3.53: the Western, Vedic, and Birth Charts tabs are reworked — Western's placement cards gain planet and sign glyphs with element-coloured edges and the Chart facts move to the top as At a glance; Vedic gains per-planet placement cards with nakshatras and dignities, a Jupiter Mahadasha timeline with the current sub-period marked, and keeps the four notes; Birth Charts tables keep sign, degree, and house on one line with sign glyphs, and Worth noticing is grouped under small sub-headings. No placements or readings changed. v2.3.54: Sky is rebuilt as one page — Sun (daylight arc, sunrise/sunset, daylight length, golden hour, solar noon, Sun signs, ruling planet), Moon (phase, sign keywords, full-moon name, moonrise/moonset, coming moons), Tides · Silva Bay (harmonic model, curve + High/Low events, labelled about), Night Sky (planets up tonight / before dawn, from the embedded planet table), Solar System · Live (orrery from heliocentric longitudes). The Moon & Stars folder is gone; the tile is Sky. Pillar rows stay in Saju only. Everything works offline. v2.3.55: the Sky page is polished — the Night Sky planet rows and the Tides event rows are now flex rows with real gaps, like the v2.3.53 chart rows, so nothing runs together; no values changed. v2.3.56: the home-page hero header is polished — a bronze rule under the title, a richer parchment gradient with a soft inner light, and a short hairline above the personal-day line so the day's sky and your day read as two groups; no words changed. v2.3.57: the Western At a glance panel gains the Big 3 — Sun (Virgo · 25°29′ · 5th house), Moon (Gemini · 05°06′ · 2nd house), Rising (Taurus · 18°55′ · 1st house) as the first three rows; the Ascendant row is relabeled Rising in that panel only, and the empty 12th house line is dropped at Jasmine's ask. v2.3.58: Western and Vedic tabs gain an Element balance section — four drawn element doodles with counts and bars; Western counts the ten planets (Earth 5, Air 3, Water 2, Fire 0), Vedic counts the nine grahas (Earth 6, Air 2, Fire 1, Water 0), each with its counting convention stated; no interpretations added. v2.3.59: the Vedic notes panel is filled out and restyled to match the placement cards — each of the four notes keeps its original text verbatim and gains its facts from its own placement card (degree, nakshatra, dignities, rulerships), with element-coloured left edges; the Element balance moves before the placement cards on both tabs, and the Western and Vedic tab layouts are unified (intro, Element balance, placement cards, closing section) with identical panel and card markup; the zodiac sign glyphs are removed throughout the app (they rendered as purple emoji tiles on her phone) while the sign names and the planet glyphs stay. v2.3.60: each folder tab gets its own active colour — before this every tab in a folder shared the one folder accent, so tabs in a folder were indistinguishable when active and folders sharing a tile colour shared the accent too; now Astrology is Saju Brick, Western Teal, Vedic Plum, Birth Charts Moss, Numerology Pumpkin; Divination & Guides is Tarot Plum, Runes Bark, Deck Collection Teal, Mythology Pumpkin, Animal Medicine Moss; Mythology sub-tabs are Story Pumpkin, Pantheon Plum, Creatures Moss, Stories Teal; Land is Map Moss, Compass Pumpkin, Raven Log Pebble, Field Guide Brick; Cabinet is Plants Moss, Stones Pebble, Essential oils Pumpkin, Incense & resin Plum, and ★ Favourites keeps its gold; Diary is Tonight Teal, Cycle Plum; Focus is Today Brick, History Bark. Each tab's colour echoes its subject; the two dark pills (Pebble, Plum) take cream text, the rest dark ink. No tab content or tile colours changed. v2.3.61: the Vedic tab gains an At a glance panel at the top, mirroring the Western one — same panel and row style, same five rows in the same order (Sun, Moon, Rising, Born, Moon at birth) with the Vedic values: Sun Virgo 1°44′ 6th house, Moon Taurus 11°21′ 2nd house, Rising Aries 25°10′ 1st house. It sits right after the intro, before the Element balance, so the Vedic order is now intro, At a glance, Element balance, placements, dasha, notes — the same shape as Western. No values changed anywhere else. v2.3.62: a plain quick tap on a word no longer leaves it selected — Android's tap-to-search was highlighting the tapped word and opening the search sheet. A tap under 250 ms with under 10 px of movement now clears any selection on the next tick (and once more 100 ms later, in case the browser creates the selection with the click); a second quick tap within 300 ms counts as a double-tap and is left alone, so double-tap word selection still works; a long-press or a drag-select is untouched, so copying still works by long-press. Text stays selectable — no user-select:none was added to content — and -webkit-tap-highlight-color was already transparent. No values changed anywhere else. v2.3.63: Astrology gains a Today tab, first in the list and the default when Astrology opens — a daily rundown of how the sky is touching your Western chart, computed in the app from the embedded planet table: the tightest aspect in one line, the Moon today (sign, phase, illumination, moonrise/moonset, matching the Sky view), the day's transits to your natal chart with a short plain line each (orbs 5°, the Moon 6°), the Sun and Moon in your houses, and anything changing sign. For a date past the table's end (30 June 2027) the tab says so plainly instead of showing anything stale. No values changed anywhere else. v2.3.64: tapping the Name / Note fields in Land > 707 Map > Spots now brings up the keyboard — the v2.3.62 tap-clear handler was removing the caret the tap places inside a text input, so on Android the field looked focused but the keyboard never appeared. The handler now skips the clear entirely for taps on editable fields (input, textarea, select, contenteditable); quick taps on ordinary text still clear a selection, and long-press copy still works. No values changed anywhere else. v2.3.65: the Today tab's write-ups are fleshed out and overexplained at Jasmine's ask — every transit line is two to three sentences and names its theme (Saturn is the long game, the Moon is mood and needs, and so on), the Moon is always stated plainly with its sign, her house, and what it lights up, and 'Today in one line' is now 'Today, in short', a paragraph naming the tightest easy transit and the tightest friction transit. No values changed anywhere else. v2.3.66: the Astrology folder's write-ups are fleshed out and overexplained at Jasmine's ask — Western and Vedic placement cards, Vedic notes and dasha, Birth Charts aspects, stelliums, Worth-noticing items and Day Master, core numerology numbers and personal-year notes, and Saju pillars, ten gods, spirit stars, life-stages, clashes, and luck pillars are all two to three sentences that name the theme, using only data already in the app; a Neptune placement card joins the Western tab (its facts were already in the Uranus card and the Birth Charts table). No values changed anywhere else. v2.3.67: the Divination folder's Tarot and Runes write-ups are fleshed out and overexplained at Jasmine's ask — all 78 RWS cards and all 24 Elder Futhark runes are now two to three sentences that name the theme, built only from each card's or rune's existing keywords and meaning; no card or rune names, keywords, or meanings changed, and no reversed meanings were added (none exist in the app). No values changed anywhere else. v2.3.68: the Divination folder's remaining write-ups are fleshed out and overexplained at Jasmine's ask — the Pantheon, Creatures, and Animal Medicine list lines, the story takeaways, the deck notes, and the section intros are now two to three sentences that name the theme, built only from the text already in the app for each item; the detail-page paragraphs were already full (three to six sentences) and are unchanged, as are all stories, correspondences, names, orders, and values. No values changed anywhere else. v2.3.69: the Land and Sky write-ups are fleshed out and overexplained at Jasmine's ask — the Field Guide lookalikes (101 entries), the 707 map post descriptions (76 of 89 — the 13 bare trail-name-only posts have nothing to expand), the Sky Moon lines by sign, tide and night-sky notes, and the Land and Sky intros are now two to three sentences that name the theme, built only from the text already in the app for each item; the Moon sign keywords, full-moon names, and rotating Sky lines stay as they are (the keywords are shared verbatim with the Today tab), and all numbers, dates, coordinates, and her Raven Log entries are unchanged. No values changed anywhere else. v2.3.70: the Diary gains Moments — a free "In the moment" note box at the top of Tonight that logs timestamped notes into the day's entry, and a History tab listing every diary day newest first with its picks, moments, happened, and prompt; Jasmine's hummingbird moment from Nov 29 is seeded once. No values changed anywhere else. v2.3.71: the card of the day, rune of the day, and mantra of the day are now one fresh random draw per day, stored in the saved document by name — the old date-hash picks walked the deck one step per day (27/28/29 Nov gave Seven, Six, Five of Swords in order). The tarot log was cleared at Jasmine's ask so the random era starts clean, and 29 Nov draws fresh. Four mantras are seeded (Om Mani Padme Hum, So Hum, Om Shanti Shanti Shanti, Namo Guan Shi Yin Pusa) alongside her 'I am an egg'. No values changed anywhere else. v2.3.72: the hero gains a mantra-of-the-day line (from the stored daily draw), the home page gains a one-tap 'Saw a raven' button logging into the Raven Log, the Cycle tab and Diary Tonight gain a quiet PMS-window heads-up estimated only from her own logged cycles (shown only with 2+ periods logged), and six more mantras are seeded (Om Namah Shivaya, Lokah Samastah Sukhino Bhavantu, Gate Gate Paragate Parasamgate Bodhi Svaha, and three grounding affirmations). No values changed anywhere else. v2.3.73: Saju refresh — the duplicate Numerology panel leaves Birth Charts (the numbers live in the Numerology tab), the Year pillar note names 壬 as Seven Killings, the Vedic panel gains the missing Ketu row, and a sync guard stops an empty or seed-only remote doc from wiping local data (fresh profiles no longer push a seeded doc over the good one). The Saju content itself was audited against her birth data and is correct throughout. v2.3.74: the Western tab's Closing threads are expanded at her ask — the dense closing paragraph becomes a Virgo stellium card and a retrograde-at-birth card, in the placement-card pattern; the North Node card is unchanged. v2.3.75: card textures at Jasmine's pick (a mix) — parchment grain on the cream cards, botanical line-drawn leaves on the home hero and the Weather Today banner, both as lightweight inline SVG patterns faint enough to read through. v2.3.76: the parchment grain now reaches the .item cards too (Calendar events, mantra entries, diary, focus, decks, raven log) and is strengthened (alpha 0.25) until it is actually visible at phone size — the v2.3.75 grain was too faint to see. The home hero takes parchment instead of the botanical lines, at her ask — the Weather banner keeps the botanical. v2.3.77: the Diary Tonight weather row becomes multi-select — tap any of the 10 weather buttons to add it, tap again to remove it; the entry stores an array of labels, an old single-label entry reads as one item, and the Diary space merge takes 'mixed' when two or more are picked. v2.3.78: the home page gains a one-tap 'Heard a raven' button beside 'Saw a raven' — it logs the same quick entry with heard:true, and the Raven Log shows it as "Heard" instead of "Sighting". v2.3.79: the two home quick buttons (Saw a raven / Heard a raven) also log the phone's GPS with the entry — the position is asked for in parallel, so the sighting is saved at once and the coordinates are added when the fix arrives; a denied or failed fix just leaves the entry without GPS, and the Raven Log shows the coordinates under the entry. v2.3.80: raven visits with GPS get plum feather pins on the 707 map — one pin per spot, tap it to see the visits there — and the coordinates in the Raven Log tap through to the map at that pin. v2.3.81: the full Skadi reskin — the warm autumn identity is replaced throughout by deep midnight navy, glacial ice, silver and antique gold; original Skadi hero art (from behind, white braid, bow, two wolves, snow peaks, a huge gold moon); tile colour indices 0-7 remapped to a Skadi palette (her saved order and choices keep their meaning); tab accents remapped to the navy/ice/gold family; raven pins become gold-ringed feather pins; new gold-moon-over-snow-peak icon and navy manifest staged alongside. No feature, data, sync or content change. v2.3.82: the seven traditional Sanskrit mantras seeded in v2.3.71/v2.3.72 are removed from the Mantra tab at Jasmine's ask — a one-time, flag-gated migration running after the seeds at all three call sites (load, applyRemoteDoc, boot); her own mantras and the three grounding lines stay, today's mantra re-draws if it was one of the seven, and re-adding one by hand later persists. Six Skadi mantras are seeded in their place at her ask — lines for her own mountains, the cold that clears, walking with wolves — a one-time, flag-gated seed at the same three call sites. v2.3.83: the manifest icon URLs are versioned (?v=2383) so phones refresh the installed app's splash screen from the old stump to the gold moon over the snow peak; cache name bumped to match. No feature, data, sync or content change. v2.3.84: the icon files are renamed outright (icon-192-v2384.png / icon-512-v2384.png) so phones refresh the installed app's splash screen from the old stump to the gold moon over the snow peak; the query-string versioning in v2.3.83 was not enough on Jasmine's phone. Cache name bumped to match. No feature, data, sync or content change. v2.3.85: Astrology gains a Trends tab after Today at Jasmine's ask — her personal transit trend graph: three charts (next 30 days, next 90 days, next year) with dated axes, the gold line Moon illumination percent and the teal line her transit load, a measure of load not luck, computed from Swiss Ephemeris positions embedded in the app (21 December 2026 – 30 June 2028, noon Pacific daily, standard orbs, slow planets weighted triple); under the charts, today's strongest transits with orbs, rolling daily from the same data, and a plain method note. No other feature, data, sync or content change.
+  The Clearing — Jasmine's personal app, v2.3.94 (Skadi reskin — deep midnight navy, glacial ice, silver and antique gold; folder tiles: Land, Astrology, Divination, Diary, Focus; Deck collection lives under Divination; forest-clearing photo background (embedded JPEG, soft cream veil over it); English glosses beside Korean Saju names; document-level drag — no pointer capture, mouse/arrange drags start on movement, touch holds to lift; header on the home page only; tile colours from the picker — tap a tile in Arrange tiles, hold one on the home grid; 8th palette swatch Teal, a muted teal from her wool (was Mossy — too close to Moss); hero rebuilt from scratch — thin gold inset frame, centred display title, small-caps date, no Sync button in the header; hero lines: year/month/day element+animal, Sun+Moon with drawn icons, personal day/card/rune; Sky is one page now — Sun, Moon, Tides, Night Sky, Solar System (see v2.3.54); folder-tab switches replace history, and Home goes straight home; tarot pictures removed in v2.3.14 (RWS deck, keywords and meanings stay — file back under 500 KB); Saju rewritten in plain beginner English in v2.3.16 — pillars with personality lines, ten gods in plain words, balance, spirit stars, life-stages & sounds, clashes, luck pillars without ratings, notes with why-it's-interesting; The Pantheon added in v2.3.15 (16 deities she honours); Pantheon detail pages in v2.3.18 (picture + correspondences per deity; drawn line motifs for the four without a free picture; statue and altar marks removed — all statues are on the altar by default); icon bar below the hero (v2.3.17, after Theo's Hearth app) — one circular icon per tile, each tile's own drawn line icon, in tile order, tapping opens that tile's view, home page only). Saju restyled in v2.3.19 (separated cards, type hierarchy, element accents, luck timeline — text unchanged); Deck collection +13 decks from the Nov 26 check-in (27 total); tap highlight removed — pressed elements darken instead of flashing blue; new Pebble tile colour (warm dark grey, cream text; saved assignments for the colour it replaces migrate); Pantheon hint now 'Tap to open ›' (no pronoun). Card system in v2.3.20: the Saju hierarchy (view titles with a gold rule, panel headings with a gold underline, place cards, rune cards, tarot browse cards, deck status and field-group accents) carried across the whole app — text unchanged; Saju itself byte-identical. v2.3.27: fixed tile colours and order (Jasmine's own arrangement) with a one-time migration so saved docs show it; the colour picker and reordering still work and save at once. v2.3.28: cabinet gains Essential oils, Incense & resin, and a gold ★ Favourites tab; Tools removed; Weather tile Teal (she remembered Teal); Plum, Bark, and Moss darkened (Plum now cream text); tree-branch borders flank the hero header. v2.3.29: home tile icons bigger (64px, was 38px) so they fill the tall tiles better on phone; Focus, Diary, Mantra, and Sky are title-only on the home grid; phone rows pack edge to edge (Divination spans 4, Astrology spans 2 on phone). v2.3.30: the hero's "Arrange tiles" button is removed at Jasmine's ask; arrange mode stays in the code (guarded listener), unreachable, so it can be restored later. Follow-up: hero personal line breaks after the personal day number so the rune never dangles; colour-picker help now says long-press (Arrange tiles is gone); Log today's rune/card saves at once and the button shows it is logged once done. v2.3.31: Weather view redesigned — today is a large banner with a big drawn doodle of the day's weather plus its numbers, the following days stay a list with a small doodle per day; weather_code added to the forecast fetch. Hero lines break at real <br>s (year · month / day on its own row; Sun / Moon on its own row) so nothing splits mid-phrase on her phone, with nowrap phrases and 12px hero lines on phones. Sky view tidied with doodle rows, clean sub-lines, zodiac and planet glyphs. Numerology tab gains a 'Look up a number' area. Home footer removed — the Sync view is reached from a quiet text link at the bottom of the home page, and the Sync view gains Export/Import backup buttons. Divination renamed 'Divination & Guides' (tile title only; tabs and subtitle unchanged). Mythology tab gains sub-tabs — Story of the day (default), Pantheon, Stories (seeded list + Your own entries). v2.3.32: Pantheon detail pages swap in the 16 approved cameo portraits (one per deity, ~400px q70, rune-free) with a subtle colour hint from each portrait on its page (portrait frame, title rule, panel bars); the 12 historical pictures and 4 drawn motifs are replaced (the motif code stays, unused by deities). v2.3.33: home tiles gain a large faded watermark of each tile's own drawn icon (Theo's Hearth look, in her style — soft brown line art, subtle); the bottom-right tile motifs are retired. Sky pillar rows swap the generic columns doodle for a small drawn doodle of that pillar's animal (all 12 zodiac animals). v2.3.34: home-screen icons become maskable ("any maskable" in the manifest) and are recomposed for the maskable safe zone — the scene is scaled to 85% and centred on a canvas extended with its own edge pixels, so the stump and ferns survive the launcher crop. v2.3.35: the Diary view becomes tap-to-answer like the Diary space — Weather (10 buttons), Mood (5), Body (5: Rough, Low, Okay, Good, Strong), each with a small optional note; the two writing fields stay; tapping a button saves at once. v2.3.36: Deck Collection moves before Mythology in the Divination & Guides tab list (Tarot, Runes, Deck Collection, Mythology) — tab order and tile subtitle only; Tarot stays the default tab and no tab content changes. The label is now "Deck Collection" (capital C) everywhere it is shown. v2.3.37: a reload reopens the page she was on — the history entry's state is read back at boot, so a refresh keeps her place (a folder tab, a deity page); a fresh open still lands on home. v2.3.38: the Diary gains a Cycle tab — a menstrual cycle tracker: log period dates on a clean month calendar (no moon phases), predictions from her own logged cycles only, PMS symptoms for today, and today's phase only — never facts about other phases. v2.3.39: the Focus view becomes a daily to-do list — add things, tap one to make it your focus, ✓ when it's done (it disappears), ↑ ↓ to reorder; unfinished items carry to the next day, nothing auto-clears. v2.3.40: the card of the day and the rune of the day are pulled by her first — the hero, Tarot and Runes views show a pull button until she taps it; the pick is still the same date-hash draw, and a pull is remembered for the day. v2.3.41: the Focus view gains a History tab — finished and removed tasks are saved by day instead of disappearing; a not-done one can be brought back to Today's list. v2.3.42: the Mythology section gains a Creatures sub-tab — 13 creatures in Local and General sections, each with its approved cameo portrait and a detail page like the Pantheon pages; a reload on a creature page restores it. v2.3.43: the Divination & Guides section gains an Animal Medicine tab — 14 animals in Jasmine's order, each with its approved cameo portrait and a detail page like the Pantheon pages; a reload on an animal page restores it. v2.3.44: the duplicate 'current' pill in the Saju luck-pillars timeline is dropped at Jasmine's ask — the 乙巳 chapter keeps its highlight and its 'current (changed 22 April 2026)' wording. v2.3.44 also fixes the Mantra save: adding or deleting a mantra now saves immediately (saveNow), so it is never lost if the app is closed quickly. v2.3.45: the deity, creature, and animal lists are now alphabetical — the Pantheon and Animal Medicine in A-to-Z order, the Creatures kept in their Local and General sections, alphabetical within each. v2.3.46: the 707 Map is rebuilt on MapLibre with the offline tile set — the surveyed posts as tappable dots with their numbers, trails that light their posts gold (no lines drawn), the gold home pin, and a live-location dot; it works fully offline after the first load. The Loops, Alternatives, and Entrances lists from the old sketch map are gone with it. v2.3.47: the Animal Medicine Raven entry is reframed to the Norse telling — Odin's ravens Huginn and Muninn — with the new square portrait, and the Coast Salish telling moves to the Raven Log; tapping the map no longer yanks you down to the Spots box, and tapping a trail or a post no longer snaps the page. v2.3.48: tapping a trail now moves the map to frame that trail, so its gold posts are on screen; tapping the trail again to clear it leaves the map where it is. No trail lines are drawn. v2.3.49: Walk to a post — tap a post, tap Walk here, and the app guides you post to post along the trails from where you are, with the direction, the distance, and an estimated time; the destination and the next post stay gold, and the map follows you. No trail lines are drawn. v2.3.50: Tarot leaves the Astrology folder — it already lives in Divination & Guides, so Astrology is now Saju, Birth Charts, Numerology; a saved state pointing at Astrology's Tarot tab opens Saju instead. v2.3.51: Astrology gains Western and Vedic tabs — her whole-sign Western chart and her Vedic chart as study pages in the Saju style, drawn from Birth Charts; Birth Charts becomes a quick-reference sheet — two placements tables (with Chiron), the aspects the source names, stelliums, a Worth-noticing list, five numerology numbers, and the Day Master line. v2.3.52: the Weather view's Today banner becomes a rich current-conditions panel — current temperature, feels like, wind with gusts and direction, humidity, dew point, visibility, UV index, barometer (pressure_msl) with a 3-hour trend, an hourly temperature curve, and rain/wind/humidity rings, all from one Open-Meteo call; the days ahead are unchanged. v2.3.53: the Western, Vedic, and Birth Charts tabs are reworked — Western's placement cards gain planet and sign glyphs with element-coloured edges and the Chart facts move to the top as At a glance; Vedic gains per-planet placement cards with nakshatras and dignities, a Jupiter Mahadasha timeline with the current sub-period marked, and keeps the four notes; Birth Charts tables keep sign, degree, and house on one line with sign glyphs, and Worth noticing is grouped under small sub-headings. No placements or readings changed. v2.3.54: Sky is rebuilt as one page — Sun (daylight arc, sunrise/sunset, daylight length, golden hour, solar noon, Sun signs, ruling planet), Moon (phase, sign keywords, full-moon name, moonrise/moonset, coming moons), Tides · Silva Bay (harmonic model, curve + High/Low events, labelled about), Night Sky (planets up tonight / before dawn, from the embedded planet table), Solar System · Live (orrery from heliocentric longitudes). The Moon & Stars folder is gone; the tile is Sky. Pillar rows stay in Saju only. Everything works offline. v2.3.55: the Sky page is polished — the Night Sky planet rows and the Tides event rows are now flex rows with real gaps, like the v2.3.53 chart rows, so nothing runs together; no values changed. v2.3.56: the home-page hero header is polished — a bronze rule under the title, a richer parchment gradient with a soft inner light, and a short hairline above the personal-day line so the day's sky and your day read as two groups; no words changed. v2.3.57: the Western At a glance panel gains the Big 3 — Sun (Virgo · 25°29′ · 5th house), Moon (Gemini · 05°06′ · 2nd house), Rising (Taurus · 18°55′ · 1st house) as the first three rows; the Ascendant row is relabeled Rising in that panel only, and the empty 12th house line is dropped at Jasmine's ask. v2.3.58: Western and Vedic tabs gain an Element balance section — four drawn element doodles with counts and bars; Western counts the ten planets (Earth 5, Air 3, Water 2, Fire 0), Vedic counts the nine grahas (Earth 6, Air 2, Fire 1, Water 0), each with its counting convention stated; no interpretations added. v2.3.59: the Vedic notes panel is filled out and restyled to match the placement cards — each of the four notes keeps its original text verbatim and gains its facts from its own placement card (degree, nakshatra, dignities, rulerships), with element-coloured left edges; the Element balance moves before the placement cards on both tabs, and the Western and Vedic tab layouts are unified (intro, Element balance, placement cards, closing section) with identical panel and card markup; the zodiac sign glyphs are removed throughout the app (they rendered as purple emoji tiles on her phone) while the sign names and the planet glyphs stay. v2.3.60: each folder tab gets its own active colour — before this every tab in a folder shared the one folder accent, so tabs in a folder were indistinguishable when active and folders sharing a tile colour shared the accent too; now Astrology is Saju Brick, Western Teal, Vedic Plum, Birth Charts Moss, Numerology Pumpkin; Divination & Guides is Tarot Plum, Runes Bark, Deck Collection Teal, Mythology Pumpkin, Animal Medicine Moss; Mythology sub-tabs are Story Pumpkin, Pantheon Plum, Creatures Moss, Stories Teal; Land is Map Moss, Compass Pumpkin, Raven Log Pebble, Field Guide Brick; Cabinet is Plants Moss, Stones Pebble, Essential oils Pumpkin, Incense & resin Plum, and ★ Favourites keeps its gold; Diary is Tonight Teal, Cycle Plum; Focus is Today Brick, History Bark. Each tab's colour echoes its subject; the two dark pills (Pebble, Plum) take cream text, the rest dark ink. No tab content or tile colours changed. v2.3.61: the Vedic tab gains an At a glance panel at the top, mirroring the Western one — same panel and row style, same five rows in the same order (Sun, Moon, Rising, Born, Moon at birth) with the Vedic values: Sun Virgo 1°44′ 6th house, Moon Taurus 11°21′ 2nd house, Rising Aries 25°10′ 1st house. It sits right after the intro, before the Element balance, so the Vedic order is now intro, At a glance, Element balance, placements, dasha, notes — the same shape as Western. No values changed anywhere else. v2.3.62: a plain quick tap on a word no longer leaves it selected — Android's tap-to-search was highlighting the tapped word and opening the search sheet. A tap under 250 ms with under 10 px of movement now clears any selection on the next tick (and once more 100 ms later, in case the browser creates the selection with the click); a second quick tap within 300 ms counts as a double-tap and is left alone, so double-tap word selection still works; a long-press or a drag-select is untouched, so copying still works by long-press. Text stays selectable — no user-select:none was added to content — and -webkit-tap-highlight-color was already transparent. No values changed anywhere else. v2.3.63: Astrology gains a Today tab, first in the list and the default when Astrology opens — a daily rundown of how the sky is touching your Western chart, computed in the app from the embedded planet table: the tightest aspect in one line, the Moon today (sign, phase, illumination, moonrise/moonset, matching the Sky view), the day's transits to your natal chart with a short plain line each (orbs 5°, the Moon 6°), the Sun and Moon in your houses, and anything changing sign. For a date past the table's end (30 June 2027) the tab says so plainly instead of showing anything stale. No values changed anywhere else. v2.3.64: tapping the Name / Note fields in Land > 707 Map > Spots now brings up the keyboard — the v2.3.62 tap-clear handler was removing the caret the tap places inside a text input, so on Android the field looked focused but the keyboard never appeared. The handler now skips the clear entirely for taps on editable fields (input, textarea, select, contenteditable); quick taps on ordinary text still clear a selection, and long-press copy still works. No values changed anywhere else. v2.3.65: the Today tab's write-ups are fleshed out and overexplained at Jasmine's ask — every transit line is two to three sentences and names its theme (Saturn is the long game, the Moon is mood and needs, and so on), the Moon is always stated plainly with its sign, her house, and what it lights up, and 'Today in one line' is now 'Today, in short', a paragraph naming the tightest easy transit and the tightest friction transit. No values changed anywhere else. v2.3.66: the Astrology folder's write-ups are fleshed out and overexplained at Jasmine's ask — Western and Vedic placement cards, Vedic notes and dasha, Birth Charts aspects, stelliums, Worth-noticing items and Day Master, core numerology numbers and personal-year notes, and Saju pillars, ten gods, spirit stars, life-stages, clashes, and luck pillars are all two to three sentences that name the theme, using only data already in the app; a Neptune placement card joins the Western tab (its facts were already in the Uranus card and the Birth Charts table). No values changed anywhere else. v2.3.67: the Divination folder's Tarot and Runes write-ups are fleshed out and overexplained at Jasmine's ask — all 78 RWS cards and all 24 Elder Futhark runes are now two to three sentences that name the theme, built only from each card's or rune's existing keywords and meaning; no card or rune names, keywords, or meanings changed, and no reversed meanings were added (none exist in the app). No values changed anywhere else. v2.3.68: the Divination folder's remaining write-ups are fleshed out and overexplained at Jasmine's ask — the Pantheon, Creatures, and Animal Medicine list lines, the story takeaways, the deck notes, and the section intros are now two to three sentences that name the theme, built only from the text already in the app for each item; the detail-page paragraphs were already full (three to six sentences) and are unchanged, as are all stories, correspondences, names, orders, and values. No values changed anywhere else. v2.3.69: the Land and Sky write-ups are fleshed out and overexplained at Jasmine's ask — the Field Guide lookalikes (101 entries), the 707 map post descriptions (76 of 89 — the 13 bare trail-name-only posts have nothing to expand), the Sky Moon lines by sign, tide and night-sky notes, and the Land and Sky intros are now two to three sentences that name the theme, built only from the text already in the app for each item; the Moon sign keywords, full-moon names, and rotating Sky lines stay as they are (the keywords are shared verbatim with the Today tab), and all numbers, dates, coordinates, and her Raven Log entries are unchanged. No values changed anywhere else. v2.3.70: the Diary gains Moments — a free "In the moment" note box at the top of Tonight that logs timestamped notes into the day's entry, and a History tab listing every diary day newest first with its picks, moments, happened, and prompt; Jasmine's hummingbird moment from Nov 29 is seeded once. No values changed anywhere else. v2.3.71: the card of the day, rune of the day, and mantra of the day are now one fresh random draw per day, stored in the saved document by name — the old date-hash picks walked the deck one step per day (27/28/29 Nov gave Seven, Six, Five of Swords in order). The tarot log was cleared at Jasmine's ask so the random era starts clean, and 29 Nov draws fresh. Four mantras are seeded (Om Mani Padme Hum, So Hum, Om Shanti Shanti Shanti, Namo Guan Shi Yin Pusa) alongside her 'I am an egg'. No values changed anywhere else. v2.3.72: the hero gains a mantra-of-the-day line (from the stored daily draw), the home page gains a one-tap 'Saw a raven' button logging into the Raven Log, the Cycle tab and Diary Tonight gain a quiet PMS-window heads-up estimated only from her own logged cycles (shown only with 2+ periods logged), and six more mantras are seeded (Om Namah Shivaya, Lokah Samastah Sukhino Bhavantu, Gate Gate Paragate Parasamgate Bodhi Svaha, and three grounding affirmations). No values changed anywhere else. v2.3.73: Saju refresh — the duplicate Numerology panel leaves Birth Charts (the numbers live in the Numerology tab), the Year pillar note names 壬 as Seven Killings, the Vedic panel gains the missing Ketu row, and a sync guard stops an empty or seed-only remote doc from wiping local data (fresh profiles no longer push a seeded doc over the good one). The Saju content itself was audited against her birth data and is correct throughout. v2.3.74: the Western tab's Closing threads are expanded at her ask — the dense closing paragraph becomes a Virgo stellium card and a retrograde-at-birth card, in the placement-card pattern; the North Node card is unchanged. v2.3.75: card textures at Jasmine's pick (a mix) — parchment grain on the cream cards, botanical line-drawn leaves on the home hero and the Weather Today banner, both as lightweight inline SVG patterns faint enough to read through. v2.3.76: the parchment grain now reaches the .item cards too (Calendar events, mantra entries, diary, focus, decks, raven log) and is strengthened (alpha 0.25) until it is actually visible at phone size — the v2.3.75 grain was too faint to see. The home hero takes parchment instead of the botanical lines, at her ask — the Weather banner keeps the botanical. v2.3.77: the Diary Tonight weather row becomes multi-select — tap any of the 10 weather buttons to add it, tap again to remove it; the entry stores an array of labels, an old single-label entry reads as one item, and the Diary space merge takes 'mixed' when two or more are picked. v2.3.78: the home page gains a one-tap 'Heard a raven' button beside 'Saw a raven' — it logs the same quick entry with heard:true, and the Raven Log shows it as "Heard" instead of "Sighting". v2.3.79: the two home quick buttons (Saw a raven / Heard a raven) also log the phone's GPS with the entry — the position is asked for in parallel, so the sighting is saved at once and the coordinates are added when the fix arrives; a denied or failed fix just leaves the entry without GPS, and the Raven Log shows the coordinates under the entry. v2.3.80: raven visits with GPS get plum feather pins on the 707 map — one pin per spot, tap it to see the visits there — and the coordinates in the Raven Log tap through to the map at that pin. v2.3.81: the full Skadi reskin — the warm autumn identity is replaced throughout by deep midnight navy, glacial ice, silver and antique gold; original Skadi hero art (from behind, white braid, bow, two wolves, snow peaks, a huge gold moon); tile colour indices 0-7 remapped to a Skadi palette (her saved order and choices keep their meaning); tab accents remapped to the navy/ice/gold family; raven pins become gold-ringed feather pins; new gold-moon-over-snow-peak icon and navy manifest staged alongside. No feature, data, sync or content change. v2.3.82: the seven traditional Sanskrit mantras seeded in v2.3.71/v2.3.72 are removed from the Mantra tab at Jasmine's ask — a one-time, flag-gated migration running after the seeds at all three call sites (load, applyRemoteDoc, boot); her own mantras and the three grounding lines stay, today's mantra re-draws if it was one of the seven, and re-adding one by hand later persists. Six Skadi mantras are seeded in their place at her ask — lines for her own mountains, the cold that clears, walking with wolves — a one-time, flag-gated seed at the same three call sites. v2.3.83: the manifest icon URLs are versioned (?v=2383) so phones refresh the installed app's splash screen from the old stump to the gold moon over the snow peak; cache name bumped to match. No feature, data, sync or content change. v2.3.84: the icon files are renamed outright (icon-192-v2384.png / icon-512-v2384.png) so phones refresh the installed app's splash screen from the old stump to the gold moon over the snow peak; the query-string versioning in v2.3.83 was not enough on Jasmine's phone. Cache name bumped to match. No feature, data, sync or content change. v2.3.85: Astrology gains a Trends tab after Today at Jasmine's ask — her personal transit trend graph: three charts (next 30 days, next 90 days, next year) with dated axes, the gold line Moon illumination percent and the teal line her transit load, a measure of load not luck, computed from Swiss Ephemeris positions embedded in the app (21 December 2026 – 30 June 2028, noon Pacific daily, standard orbs, slow planets weighted triple); under the charts, today's strongest transits with orbs, rolling daily from the same data, and a plain method note. No other feature, data, sync or content change.
   Automatic sync: data syncs to a Google Sheet through a small Apps
   Script bridge (SYNC_URL below). Sync metadata lives in a separate
   localStorage key ("jasmine-app-sync") — never inside the saved doc.
@@ -334,6 +334,109 @@ button:active,.tile:active,.ftab:active,.item:active,.swatch:active,.t-move:acti
 .storm-actions .btn{flex:1 1 auto; min-height:48px; margin:0}
 .storm-actions .btn[aria-pressed='true']{background:#24406e; color:#eef4fb}
 .storm-hint{text-align:center; margin-top:10px}
+/* v2.3.94: Hootie the barn owl — a gentle pet in The Clearing. */
+#view-hootie .hootie-stage-line{text-align:center; font-size:14px; color:var(--muted); margin:2px 0 10px}
+.hootie-scene{position:relative; max-width:520px; margin:0 auto; border-radius:16px; overflow:hidden; border:1px solid rgba(201,162,77,.5); box-shadow:0 10px 24px rgba(5,10,25,.35); aspect-ratio:4/3.4}
+.hootie-scene.phase-night{background:linear-gradient(180deg,#060f28 0%,#10234a 58%,#1b3260 100%)}
+.hootie-scene.phase-dawn{background:linear-gradient(180deg,#1c2c55 0%,#4a4a72 55%,#c98a5a 100%)}
+.hootie-scene.phase-day{background:linear-gradient(180deg,#5d7288 0%,#8299ad 58%,#a7b8c4 100%)}
+.hootie-scene.phase-dusk{background:linear-gradient(180deg,#16264e 0%,#3d4470 55%,#b87a52 100%)}
+.hootie-stars{position:absolute; inset:0; opacity:0; background-image:radial-gradient(circle at 12% 18%,rgba(238,244,251,.9) 0 1.2px,transparent 2px),radial-gradient(circle at 28% 9%,rgba(238,244,251,.7) 0 1px,transparent 1.8px),radial-gradient(circle at 44% 22%,rgba(238,244,251,.85) 0 1.3px,transparent 2.2px),radial-gradient(circle at 61% 12%,rgba(238,244,251,.65) 0 1px,transparent 1.8px),radial-gradient(circle at 76% 26%,rgba(238,244,251,.8) 0 1.1px,transparent 2px),radial-gradient(circle at 89% 14%,rgba(238,244,251,.75) 0 1.2px,transparent 2px),radial-gradient(circle at 7% 38%,rgba(238,244,251,.6) 0 1px,transparent 1.8px),radial-gradient(circle at 93% 40%,rgba(238,244,251,.6) 0 1px,transparent 1.8px),radial-gradient(circle at 35% 34%,rgba(238,244,251,.55) 0 1px,transparent 1.8px),radial-gradient(circle at 68% 38%,rgba(238,244,251,.5) 0 1px,transparent 1.8px)}
+.phase-night .hootie-stars{opacity:1}
+.phase-dusk .hootie-stars{opacity:.55}
+.phase-dawn .hootie-stars{opacity:.3}
+.hootie-moon{position:absolute; top:5%; right:7%; width:52px; height:52px; filter:drop-shadow(0 0 14px rgba(246,238,214,.55))}
+.phase-day .hootie-moon{display:none}
+.hootie-firs{position:absolute; left:0; right:0; bottom:0; width:100%; height:26%; display:block}
+.hootie-branch{position:absolute; left:50%; bottom:13%; width:78%; transform:translateX(-50%); display:block}
+.hootie-owl-wrap{position:absolute; left:55%; bottom:12.3%; width:46%; max-width:240px; transform:translateX(-50%); cursor:pointer; -webkit-tap-highlight-color:transparent; background:none; border:none; padding:0}
+.hootie-owl-wrap:focus-visible{outline:2px solid #d9b96a; outline-offset:3px; border-radius:12px}
+.hootie-owl-wrap svg{width:100%; height:auto; display:block; overflow:visible}
+.stage-owlet .hootie-owl-wrap{width:34%; bottom:14.3%}
+.stage-young .hootie-owl-wrap{width:41%; bottom:13.1%}
+.stage-owlet .owl-hat{display:none}
+.owl-breathe{animation:hootieBreathe 3.8s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 88%}
+.sleeping .owl-breathe{animation-duration:5.6s}
+@keyframes hootieBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.022)}}
+.owl-eye{animation:hootieBlink 5.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+@keyframes hootieBlink{0%,91%,98%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.07)}}
+.sleeping .owl-eye,.act-preen .owl-eye{animation:none; transform:scaleY(.06)}
+.owl-head{animation:hootieTilt 12s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 82%}
+@keyframes hootieTilt{0%,18%,52%,86%,100%{transform:rotate(0deg)}26%,44%{transform:rotate(6deg)}62%,78%{transform:rotate(-5deg)}}
+.sleeping .owl-head{animation:none; transform:rotate(3deg) translateY(3px)}
+.owl-wing-l,.owl-wing-r{transform-box:fill-box}
+.owl-wing-l{transform-origin:88% 8%}
+.owl-wing-r{transform-origin:12% 8%}
+.act-feed .owl-head{animation:hootieGulp .5s ease-in-out 3}
+@keyframes hootieGulp{0%,100%{transform:translateY(0) rotate(0deg)}40%{transform:translateY(7px) rotate(2deg)}70%{transform:translateY(-3px)}}
+.act-play .hootie-owl-wrap{animation:hootieChase 1.05s ease-in-out 2}
+@keyframes hootieChase{0%,100%{transform:translateX(-50%) translateY(0)}22%{transform:translateX(-78%) translateY(-16px) rotate(-4deg)}55%{transform:translateX(-24%) translateY(-20px) rotate(4deg)}80%{transform:translateX(-62%) translateY(-8px)}}
+.act-play .owl-wing-l{animation:hootieFlapL .32s ease-in-out 7}
+.act-play .owl-wing-r{animation:hootieFlapR .32s ease-in-out 7}
+@keyframes hootieFlapL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(26deg)}}
+@keyframes hootieFlapR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-26deg)}}
+.act-pet .hootie-owl-wrap{animation:hootieWiggle .55s ease-in-out 1}
+@keyframes hootieWiggle{0%,100%{transform:translateX(-50%) rotate(0deg)}30%{transform:translateX(-50%) rotate(-3.5deg) translateY(-5px)}65%{transform:translateX(-50%) rotate(3deg)}}
+.act-preen .owl-head{animation:hootiePreen .8s ease-in-out 2}
+@keyframes hootiePreen{0%,100%{transform:rotate(0deg) translateY(0)}45%{transform:rotate(-11deg) translateY(6px)}}
+.hootie-vole,.hootie-feather{position:absolute; width:15%; opacity:0; pointer-events:none}
+.hootie-vole{left:24%; bottom:20%}
+.hootie-feather{right:16%; bottom:44%; width:11%}
+.act-feed .hootie-vole{animation:hootieVole 1.5s ease-in-out 1}
+@keyframes hootieVole{0%{opacity:0; transform:translate(0,10px)}18%{opacity:1}55%{opacity:1; transform:translate(38px,-34px) rotate(-14deg) scale(.92)}78%{opacity:1; transform:translate(58px,-52px) rotate(-20deg) scale(.55)}100%{opacity:0; transform:translate(66px,-58px) scale(.2)}}
+.act-play .hootie-feather{animation:hootieFeather 2.1s ease-in-out 1}
+@keyframes hootieFeather{0%{opacity:0; transform:translate(0,0) rotate(0deg)}15%{opacity:1}45%{transform:translate(-70px,26px) rotate(-38deg)}75%{transform:translate(-26px,58px) rotate(24deg)}100%{opacity:0; transform:translate(-52px,86px) rotate(-12deg)}}
+.hootie-bubble{position:absolute; top:4%; left:4%; max-width:50%; background:rgba(253,246,233,.96); color:#1c2f4a; border:1.5px solid #c9a24d; border-radius:14px; padding:9px 12px; font-size:14px; line-height:1.35; box-shadow:0 4px 14px rgba(5,10,25,.3)}
+.hootie-bubble::after{content:''; position:absolute; right:-7px; top:55%; width:12px; height:12px; background:rgba(253,246,233,.96); border-top:1.5px solid #c9a24d; border-right:1.5px solid #c9a24d; transform:rotate(45deg)}
+.hootie-zzz{position:absolute; right:24%; top:16%; color:#dfeaf5; font-family:Georgia,serif; font-weight:700; opacity:0; pointer-events:none}
+.sleeping .hootie-zzz{animation:hootieZzz 3.2s ease-in-out infinite}
+.hootie-zzz.z2{right:19%; top:11%; font-size:20px; animation-delay:1.05s}
+.hootie-zzz.z3{right:13%; top:5%; font-size:26px; animation-delay:2.1s}
+.hootie-zzz.z1{font-size:15px}
+@keyframes hootieZzz{0%{opacity:0; transform:translateY(8px) rotate(-6deg)}35%{opacity:.95}100%{opacity:0; transform:translateY(-16px) rotate(8deg)}}
+.hootie-heart{position:absolute; width:20px; pointer-events:none; animation:hootieHeart 1.5s ease-out 1 forwards}
+@keyframes hootieHeart{0%{opacity:0; transform:translateY(6px) scale(.6)}25%{opacity:1}100%{opacity:0; transform:translateY(-52px) scale(1.1) rotate(10deg)}}
+.hootie-stats{max-width:520px; margin:14px auto 0}
+.hootie-stat{display:grid; grid-template-columns:86px 1fr 38px; align-items:center; gap:10px; margin:7px 0; font-size:14px}
+.hootie-stat .hs-label{color:var(--ink); font-weight:600}
+.hootie-stat .hs-val{text-align:right; color:var(--muted); font-variant-numeric:tabular-nums}
+.hs-track{height:12px; border-radius:7px; background:rgba(28,47,74,.14); border:1px solid rgba(28,47,74,.18); overflow:hidden}
+.hs-fill{height:100%; border-radius:6px; transition:width .7s ease}
+.hs-fullness{background:linear-gradient(90deg,#c9a24d,#e3c878)}
+.hs-energy{background:linear-gradient(90deg,#548aa3,#8fb8dd)}
+.hs-mood{background:linear-gradient(90deg,#a86a8a,#d3a3bc)}
+.hs-tidiness{background:linear-gradient(90deg,#7d94a8,#b9cbdc)}
+.hootie-actions{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; max-width:520px; margin:16px auto 0}
+.hootie-actions .btn{min-height:54px; margin:0; font-size:16px; font-weight:700; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px}
+.hootie-actions .btn .hs-sub{font-size:12px; font-weight:400; opacity:.85}
+.hootie-actions .btn[disabled]{opacity:.45; cursor:default}
+#hootie-nap{grid-column:span 2}
+.hootie-hint{text-align:center; margin-top:12px}
+.hootie-tabhead{display:flex; flex-direction:column; gap:8px; max-width:520px; margin:18px auto 0}
+.hootie-tabhead .folder-tabs{margin:0; flex-wrap:nowrap; gap:6px}
+.hootie-tabs .ftab{flex:1; min-height:44px; padding:8px 4px; font-size:14.5px; text-align:center}
+.hootie-drops{align-self:flex-end; order:-1; display:inline-flex; align-items:center; gap:6px; background:rgba(28,47,74,.08); border:1px solid rgba(201,162,77,.55); border-radius:999px; padding:7px 13px; font-size:14px; font-weight:700; color:var(--ink)}
+.hootie-drops svg{width:15px; height:15px; display:block}
+.hootie-tabbody{max-width:520px; margin:12px auto 0}
+.hootie-tabbody h3{margin:2px 0 4px}
+.hootie-item{display:flex; align-items:center; gap:12px; padding:10px 2px; border-bottom:1px solid rgba(28,47,74,.12)}
+.hootie-item:last-child{border-bottom:none}
+.hootie-item .hi-ic{flex:none; width:46px; height:46px; border-radius:50%; background:rgba(201,162,77,.16); border:1px solid rgba(201,162,77,.45); display:flex; align-items:center; justify-content:center}
+.hootie-item .hi-ic svg{width:34px; height:34px; display:block}
+.hootie-item .hi-main{flex:1; min-width:0}
+.hootie-item .hi-name{font-weight:700; color:var(--ink)}
+.hootie-item .hi-meta{font-size:13px; color:var(--muted); line-height:1.35}
+.hootie-item .hi-count{flex:none; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums}
+.hootie-item .btn{flex:none; min-height:44px; margin:0}
+.hootie-item .btn[disabled]{opacity:.45; cursor:default}
+.hootie-diary-entry{display:flex; gap:12px; padding:8px 2px; border-bottom:1px solid rgba(28,47,74,.12); font-size:14px; line-height:1.4}
+.hootie-diary-entry:last-child{border-bottom:none}
+.hootie-diary-entry .hd-when{flex:none; color:var(--muted); font-size:13px; padding-top:1px; min-width:92px}
+.hootie-empty-note{color:var(--muted); font-size:14px; padding:8px 2px}
+@media (prefers-reduced-motion: reduce){
+  .owl-breathe,.owl-eye,.owl-head,.sleeping .hootie-zzz{animation:none}
+}
+
 /* v2.3.55 Sky polish: Night Sky and Tides rows are flex rows with real
    gaps, like the v2.3.53 chart rows — no more jammed text. */
 #view-sky .sky-planet-row{display:flex; gap:8px; align-items:baseline; padding:2px 0}
@@ -631,9 +734,9 @@ const PALETTE = [
    old hash rotation is only a last-resort fallback. Palette index:
    Bark 0, Cream 1, Pebble 2, Moss 3, Brick 4, Plum 5, Pumpkin 6, Teal 7.
    v2.3.28: Weather is Teal (7), not Bark — she remembered Teal. */
-const FIXED_COLORS = {sky:1, weather:7, astrology:1, divination:5, cabinet:2, calendar:0, diary:2, focus:4, mantra:6, land:3, tonight:2, cycle:2, diaryhistory:2, today:4, astrotoday:0, history:4};
+const FIXED_COLORS = {sky:1, weather:7, astrology:1, divination:5, cabinet:2, calendar:0, diary:2, focus:4, mantra:6, land:3, hootie:4, tonight:2, cycle:2, diaryhistory:2, today:4, astrotoday:0, history:4};
 /* v2.3.27: Jasmine's fixed tile order, as she arranged it herself. */
-const FIXED_ORDER = ["focus","weather","sky","calendar","divination","astrology","diary","mantra","cabinet","land"];
+const FIXED_ORDER = ["focus","weather","sky","calendar","divination","astrology","diary","mantra","cabinet","land","hootie"];
 /* The order the app used before v2.3.27. The migration replaces a saved
    order only when it matches this exactly; a custom order is untouched. */
 const OLD_DEFAULT_ORDER = ["moonstars","weather","astrology","divination","cabinet","calendar","diary","focus","mantra","land"];
@@ -1278,7 +1381,8 @@ function defaultState(){
     focusHistory:[],
     spots:[{id:uid(),name:"Stump clearing",note:"Big old-growth stumps — the clearing to check for ravens.",x:62,y:38,lat:null,lng:null}],
     sajuNotes:[],
-    spreads:[] // v2.3.92: kept spreads {id,date,title,question,cards:[{deck,card,position}],notes}; photos stay local-only, never in this doc
+    spreads:[], // v2.3.92: kept spreads {id,date,title,question,cards:[{deck,card,position}],notes}; photos stay local-only, never in this doc
+    hootie:null // v2.3.94: the barn owl {born,fullness,energy,mood,tidiness,sleeping,lastTick,pets,drops,pantry,diary,awayUntil,awayKind,stage}; null until first met, so a fresh seed doc never counts as user data
   };
 }
 /* v2.3.19 migrations. Pebble now occupies PALETTE index 2, the slot of the
@@ -1408,6 +1512,7 @@ function load(){
       normalizeCycle();
       normalizePulled();
       normalizeSpreads(); // v2.3.92: old docs have no spreads key — missing means empty
+      normalizeHootie(); // v2.3.94: old docs have no hootie key — missing means not yet met
       if(clearTarotLogOnce()) saveNow(); // v2.3.71: tarot log cleared at Jasmine's ask
       if(seedMantrasOnce()) saveNow(); // v2.3.71: four mantras seeded
       if(seedMantrasV2Once()) saveNow(); // v2.3.72: six more mantras seeded
@@ -1550,7 +1655,7 @@ function keyHasUserData(k, v){
   if(k === "spots") return spotsHaveUserData(v);
   return !docValEmpty(v);
 }
-const SYNC_DATA_KEYS = ["cycle","diary","events","focus","focusHistory","ravens","mantras","decks","cabinet","spots","sajuNotes","tarotLog","runeLog","pulled","dailyDraws","spreads"]; // v2.3.92: spreads protected by the guard like every other user key
+const SYNC_DATA_KEYS = ["cycle","diary","events","focus","focusHistory","ravens","mantras","decks","cabinet","spots","sajuNotes","tarotLog","runeLog","pulled","dailyDraws","spreads","hootie"]; // v2.3.92 spreads, v2.3.94 hootie: protected by the guard like every other user key. A present hootie object is user data under the default docValEmpty branch; null (never met) is not.
 /* The push guard skips dailyDraws: the hero creates today's mantra draw at
    boot (renderHero -> mantraOfTheDay -> drawDaily), so dailyDraws is never
    empty on a booted profile. Draws are random app content, not anything she
@@ -1576,6 +1681,7 @@ function applyRemoteDoc(doc, updatedAt){
     migrateFocus();
     normalizePulled();
     normalizeSpreads(); // v2.3.92
+    normalizeHootie(); // v2.3.94
     clearTarotLogOnce(); // v2.3.71: tarot log cleared at Jasmine's ask
     seedMantrasOnce(); // v2.3.71: four mantras seeded
     seedMantrasV2Once(); // v2.3.72: six more mantras seeded
@@ -1701,6 +1807,7 @@ const ICONS = {
   compass:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M24 13 L28 24 L24 35 L20 24 Z"/><path d="M24 6 V10 M24 38 V42 M6 24 H10 M38 24 H42"/></svg>',
   trend:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 26 C12 15 17 15 22 26 C27 37 32 37 37 26"/><path d="M7 36 L16 29 L23 33 L31 21 L41 25"/><path d="M6 42 H42"/></svg>',
   mushroom:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 26 C10 16 16 10 24 10 C32 10 38 16 38 26 Z"/><path d="M20 26 V35 Q24 37 28 35 V26"/><circle cx="30" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>',
+  owl:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42 C15 42 10 35 10 26 C10 16 16 9 24 9 C32 9 38 16 38 26 C38 35 33 42 24 42 Z"/><path d="M24 33 C19 29 15.5 26 15.5 21.5 C15.5 17.5 18.5 15 21 15.8 C22.6 16.3 23.6 17.6 24 19 C24.4 17.6 25.4 16.3 27 15.8 C29.5 15 32.5 17.5 32.5 21.5 C32.5 26 29 29 24 33 Z"/><circle cx="20" cy="23" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="23" r="1.4" fill="currentColor" stroke="none"/><path d="M22.6 27.4 L24 29.4 L25.4 27.4"/><path d="M14 12.5 Q24 8.5 34 12.5"/><path d="M19 10.5 C20.5 6 24 3.5 28.5 3 C27.5 6 28.5 8.5 30 10.8"/></svg>',
 };
 /* Zodiac animal doodles (v2.3.33) — one per branch, in BRANCH_ANIMAL
    order (Rat..Pig). Used by the Sky pillar rows. Same drawn line-SVG
@@ -1746,7 +1853,8 @@ const VIEW_META = {
   ravens:{name:"Raven Log",icon:"feather"},
   map:{name:"707 Map",icon:"map"},
   compass:{name:"Compass",icon:"compass"},
-  field:{name:"Field Guide",icon:"mushroom"}
+  field:{name:"Field Guide",icon:"mushroom"},
+  hootie:{name:"Hootie",icon:"owl"}
 };
 function viewMeta(id){ return VIEW_META[id] || {name:id, icon:"spiral"}; }
 /* Folder tiles: tapping one opens its first tab; the tab bar at the top of
@@ -1774,7 +1882,8 @@ const TILES = [
   {id:"diary", folder:true, size:"small",  titleOnly:true, sub:()=>{ const keys=Object.keys(state.diary).sort(); if(!keys.length) return "This evening's check-in"; const last=keys[keys.length-1]; return last===todayStr()? "Tonight's entry written" : "Last entry "+shortDate(last); }},
   {id:"focus", folder:true, size:"small",  titleOnly:true, sub:()=>{ const n=nextFocus(); return n? "In focus: "+n.text : (state.focus.length? state.focus.length+" on the list" : "Nothing on the list"); }},
   {id:"mantra",   size:"small",  titleOnly:true, sub:()=>state.mantras.length? (state.mantras[0].text.length>30? state.mantras[0].text.slice(0,30)+"…" : state.mantras[0].text) : "Yours to fill"},
-  {id:"land",     folder:true,   size:"medium", sub:()=>"707 Map · Compass · Raven Log · Field Guide"}
+  {id:"land",     folder:true,   size:"medium", sub:()=>"707 Map \u00b7 Compass \u00b7 Raven Log \u00b7 Field Guide"},
+  {id:"hootie",   size:"small",  sub:()=>hootieTileSub()}
 ];
 /* All 23 underlying view ids: the home tiles that are not folders, plus the
    folder members. (The folder ids themselves are not views.) */
@@ -6197,6 +6306,580 @@ VIEW_RENDER.field = function(el){
     draw();
   }));
   draw();
+};
+
+/* ---- Hootie the barn owl (v2.3.94): a gentle pet, never a guilt
+   machine. Stats decay slowly in real time from timestamps, so time
+   away is handled on the next open — no timers run while she is gone.
+   Everything is clamped at a floor: Hootie can be hungry, sleepy or
+   scruffy, but never sick, never gone. Absence is met with gladness.
+   Decay per hour awake: fullness -7.1 (about 14h to empty), energy
+   -6.3, mood -1.0 drifting no lower than content-alone, tidiness
+   -2.1 (about 2 days). Asleep: energy +25/h, fullness -2/h. Out
+   exploring: fullness/tidiness/mood drift at sleep rates, energy is
+   settled by the trip's cost on return.
+   Round two (Jasmine's feedback): round face — only the beak is
+   pointed — hat seated on her head, and a fuller page: Pantry, the
+   Hollow Stump Shop, Explore, and Hootie's Diary, paid in moon drops. */
+const HOOTIE_FLOOR = 10;
+const HOOTIE_FOODS = [
+  {id:"vole", name:"Field Vole", price:5, full:30, mood:0, energy:0,
+   note:"Her staple. Meadow-fresh and wriggle-free.", eat:"Gulp. Down it goes. Thank you!"},
+  {id:"moth", name:"Moon Moth", price:8, full:14, mood:6, energy:0,
+   note:"Caught by moonlight, eaten with delight.", eat:"*snap* Moth. Tastes like moonlight."},
+  {id:"starberry", name:"Starberry", price:10, full:10, mood:10, energy:0,
+   note:"A berry that ripened under the stars.", eat:"Sweet! My beak is purple now, isn't it."},
+  {id:"tea", name:"Dewdrop Tea", price:12, full:6, mood:5, energy:16,
+   note:"Morning dew, steeped with something kind.", eat:"Warm all the way down to my toes."},
+  {id:"melon", name:"Moonmelon Wedge", price:25, full:20, mood:12, energy:6,
+   note:"Pale, cool, and faintly glowing.", eat:"Moonmelon! A whole wedge, just for me?"},
+  {id:"cake", name:"Celebration Cake", price:40, full:40, mood:20, energy:0,
+   note:"For very good days. Today counts.", eat:"CAKE. Best day. Best human."}
+];
+const HOOTIE_TRIPS = [
+  {id:"flutter", name:"Quick flutter", mins:3, drops:[4,9], snack:0.4, costFull:4, costEnergy:8,
+   note:"A loop around the clearing and back.", go:"Off I go — one loop of the clearing!"},
+  {id:"flight", name:"Forest flight", mins:20, drops:[12,25], snack:0.6, costFull:10, costEnergy:20,
+   note:"Through the firs, following the creek.", go:"Into the firs I go. Mind the branch for me."},
+  {id:"expedition", name:"Deep forest expedition", mins:60, drops:[30,60], snack:0.8, costFull:18, costEnergy:35,
+   note:"All the way to where the old trees keep secrets.", go:"Deep forest today. I shall bring back something shiny."}
+];
+function hootieClamp(v){ return Math.max(HOOTIE_FLOOR, Math.min(100, v)); }
+function hootieStarterPantry(){ return {vole:2, moth:0, starberry:1, tea:0, melon:0, cake:0}; }
+function normalizeHootie(){
+  const h = state.hootie;
+  if(!h || typeof h !== "object" || typeof h.born !== "number" || !(h.born > 0)){ state.hootie = null; return; }
+  const num = (v, d)=> (typeof v === "number" && isFinite(v)) ? hootieClamp(v) : d;
+  const hasPantry = h.pantry && typeof h.pantry === "object";
+  const pantry = {};
+  HOOTIE_FOODS.forEach(f=>{
+    const n = hasPantry ? h.pantry[f.id] : 0;
+    pantry[f.id] = (typeof n === "number" && n > 0) ? Math.min(999, Math.floor(n)) : 0;
+  });
+  const diary = Array.isArray(h.diary)
+    ? h.diary.filter(e=>e && typeof e.t === "number" && typeof e.text === "string")
+        .slice(0, 60).map(e=>({t:e.t, text:String(e.text).slice(0, 200)}))
+    : [];
+  const awayKind = HOOTIE_TRIPS.some(t=>t.id === h.awayKind) ? h.awayKind : "";
+  state.hootie = {
+    born: h.born,
+    fullness: num(h.fullness, 80),
+    energy: num(h.energy, 85),
+    mood: num(h.mood, 85),
+    tidiness: num(h.tidiness, 90),
+    sleeping: !!h.sleeping,
+    lastTick: (typeof h.lastTick === "number" && h.lastTick > 0) ? h.lastTick : h.born,
+    pets: (typeof h.pets === "number" && h.pets >= 0) ? Math.floor(h.pets) : 0,
+    drops: (typeof h.drops === "number" && h.drops >= 0) ? Math.floor(h.drops) : 20,
+    pantry: hasPantry ? pantry : hootieStarterPantry(),
+    diary: diary,
+    awayUntil: (awayKind && typeof h.awayUntil === "number" && h.awayUntil > 0) ? h.awayUntil : 0,
+    awayKind: awayKind,
+    stage: (typeof h.stage === "string") ? h.stage : ""
+  };
+  if(state.hootie.awayUntil) state.hootie.sleeping = false;
+}
+function hootieAgeDays(h, now){ return Math.max(0, Math.floor((now - h.born) / 86400000)); }
+function hootieStage(h, now){
+  const d = hootieAgeDays(h, now);
+  if(d < 3) return {id:"owlet", label:"Owlet"};
+  if(d < 7) return {id:"young", label:"Young owl"};
+  return {id:"adult", label:"Hootie"};
+}
+function hootieDiary(h, text, now){
+  h.diary.unshift({t: now || Date.now(), text: text});
+  if(h.diary.length > 60) h.diary.length = 60;
+}
+function hootieAway(h, now){ return h.awayUntil > now; }
+function hootieAwayText(h, now){
+  const mins = Math.ceil((h.awayUntil - now) / 60000);
+  if(mins <= 1) return "Hootie is out exploring — back any moment now.";
+  return "Hootie is out exploring — back in about " + mins + " min.";
+}
+let hootieReturnLine = "";
+function hootieReturn(now){
+  const h = state.hootie;
+  const trip = HOOTIE_TRIPS.find(t=>t.id === h.awayKind) || HOOTIE_TRIPS[0];
+  const drops = trip.drops[0] + Math.floor(Math.random() * (trip.drops[1] - trip.drops[0] + 1));
+  h.drops += drops;
+  let snack = null;
+  if(Math.random() < trip.snack){
+    const pool = ["vole","vole","moth","moth","starberry","starberry","tea","melon"];
+    snack = HOOTIE_FOODS.find(f=>f.id === pool[Math.floor(Math.random() * pool.length)]);
+    h.pantry[snack.id] = (h.pantry[snack.id] || 0) + 1;
+  }
+  h.fullness = hootieClamp(h.fullness - trip.costFull);
+  h.energy = hootieClamp(h.energy - trip.costEnergy);
+  h.mood = hootieClamp(h.mood + 6);
+  h.awayUntil = 0; h.awayKind = "";
+  const found = drops + " moon drops" + (snack ? " and a " + snack.name.toLowerCase() + " for the pantry" : "");
+  hootieDiary(h, "Came home from the " + trip.name.toLowerCase() + " with " + found + ".", now);
+  hootieReturnLine = "I'm back! I found " + found + ".";
+  saveNow();
+}
+/* Apply time-based decay and any explore return. Returns hours elapsed.
+   Saves only when something actually changed. */
+function hootieTick(now){
+  const h = state.hootie;
+  if(!h) return 0;
+  if(h.awayUntil && now >= h.awayUntil) hootieReturn(now);
+  const hours = Math.max(0, (now - h.lastTick) / 3600000);
+  if(hours < 0.01) return hours;
+  const before = [h.fullness, h.energy, h.mood, h.tidiness];
+  if(h.sleeping){
+    h.energy = hootieClamp(h.energy + 25 * hours);
+    h.fullness = hootieClamp(h.fullness - 2 * hours);
+  } else if(hootieAway(h, now)){
+    h.fullness = hootieClamp(h.fullness - 2 * hours);
+  } else {
+    h.fullness = hootieClamp(h.fullness - 7.1 * hours);
+    h.energy = hootieClamp(h.energy - 6.3 * hours);
+  }
+  if(h.mood > 45) h.mood = Math.max(45, h.mood - 1.0 * hours);
+  h.tidiness = hootieClamp(h.tidiness - 2.1 * hours);
+  const moved = [h.fullness, h.energy, h.mood, h.tidiness].some((v, i)=> Math.abs(v - before[i]) >= 1);
+  if(moved){ h.lastTick = now; saveNow(); }
+  return hours;
+}
+function hootieTileSub(){
+  const h = state.hootie;
+  if(!h) return "A small owl lives here";
+  const now = Date.now();
+  const st = hootieStage(h, now);
+  const word = hootieAway(h, now) ? "exploring" : (h.sleeping ? "napping" : (h.mood >= 75 ? "content" : (h.fullness < 35 ? "peckish" : (h.energy < 35 ? "sleepy" : "watching the trees"))));
+  return "Day " + (hootieAgeDays(h, now) + 1) + " · " + st.label + " · " + word;
+}
+const HOOTIE_LINES = {
+  welcome:["Hootie has moved into The Clearing. Hello, Jasmine."],
+  greetDay:["You came back! The branch is warm.","Hello hello. I watched the clouds go by.","Good to see you. The firs say hi too."],
+  greetNight:["You came back! The night is ours.","Shh — listen. Something small is rustling.","The Moon and I were just talking about you."],
+  away:["You came back! I kept the branch warm.","There you are. I napped, I preened, I waited happily.","Back again — my favourite part of the day."],
+  hungry:["My tummy is making small owl noises.","A vole would go down very well about now.","Peckish. Just saying. No rush."],
+  sleepy:["My eyelids are winning.","A nap sounds like a fine idea.","So sleepy. The branch is comfy though."],
+  scruffy:["My feathers are in a bit of a state.","I look like I flew through a hedge. Twice.","A preen would set me right."],
+  content:["All is well on the branch.","Content. That is the whole report.","What a good day to be an owl."],
+  feedFull:["Oof. Quite full, thank you.","One more and I would roll off the branch.","Save it for later? I am happily stuffed."],
+  noVole:["No voles in the pantry just now — shall we look?","The pantry is out of voles. The shop might help."],
+  play:["Got it! Did you see? I got it!","Feather: chased. Owl: victorious.","Again again — no, a breather first."],
+  playTired:["I would chase it, but my wings are sleepy.","A short game, then. *small hop*"],
+  preen:["Ahh. Every feather in its place.","Sleek. Dignified. Slightly smug.","Thank you. I feel like myself again."],
+  nap:["Nap time. Wake me for snacks.","*tucks beak into feathers*","Five minutes. Or fifty. Owl time."],
+  wake:["*blink blink* I am awake. Mostly.","What did I miss? Anything with voles?","Refreshed and ready."],
+  pet:["Hee. That tickles in a good way.","*leans into it*","Best branch, best human.","Again? If you insist. I insist."],
+  petSleep:["*sleepy murmur* …five more minutes…","Zzz… warm hand… zzz…"],
+  cantAfford:["Not quite enough moon drops for that one yet.","A flutter or two more and it's ours."],
+  exploreTired:["My wings are too sleepy for exploring just now.","A nap first, then the forest."],
+  exploreHungry:["Exploring on an empty tummy? A snack first, please.","Feed me first and I'll fly twice as far."]
+};
+let hootieLastLine = "";
+function hootieLine(key){
+  const arr = HOOTIE_LINES[key] || HOOTIE_LINES.content;
+  let line = arr[Math.floor(Math.random() * arr.length)];
+  if(arr.length > 1 && line === hootieLastLine) line = arr[(arr.indexOf(line) + 1) % arr.length];
+  hootieLastLine = line;
+  return line;
+}
+function hootieGreeting(h, now, awayHours){
+  if(hootieAway(h, now)) return hootieAwayText(h, now);
+  if(hootieReturnLine){ const l = hootieReturnLine; hootieReturnLine = ""; return l; }
+  if(h.sleeping) return "Zzz…";
+  if(awayHours >= 8) return hootieLine("away");
+  if(h.fullness < 35) return hootieLine("hungry");
+  if(h.energy < 35) return hootieLine("sleepy");
+  if(h.tidiness < 35) return hootieLine("scruffy");
+  const parts = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",hour12:false}).formatToParts(new Date(now));
+  const hour = +parts.find(p=>p.type==="hour").value;
+  if(hour >= 21 || hour < 6) return hootieLine("greetNight");
+  if(h.mood >= 80 && Math.random() < 0.4) return hootieLine("content");
+  return hootieLine("greetDay");
+}
+function hootiePhase(now){
+  const parts = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(now));
+  const nowMin = (+parts.find(p=>p.type==="hour").value) * 60 + (+parts.find(p=>p.type==="minute").value);
+  const sun = (typeof skySunTimesMin === "function") ? skySunTimesMin(todayStr()) : null;
+  if(sun){
+    if(nowMin >= sun.rise - 45 && nowMin < sun.rise + 45) return "dawn";
+    if(nowMin >= sun.rise + 45 && nowMin < sun.set - 45) return "day";
+    if(nowMin >= sun.set - 45 && nowMin < sun.set + 45) return "dusk";
+  }
+  return "night";
+}
+function hootieMoonSVG(now){
+  const mp = (typeof moonPhase === "function") ? moonPhase(new Date(now)) : null;
+  if(!mp || mp.illum <= 2) return "";
+  const frac = mp.frac; // 0 new, 0.5 full
+  const rx = Math.abs(Math.cos(frac * 2 * Math.PI)) * 21;
+  const litRight = frac < 0.5;
+  const sweep = (Math.floor(frac * 4) % 2 === 1) ? 1 : 0;
+  const outer = litRight ? 1 : 0;
+  return "<svg class='hootie-moon' viewBox='0 0 52 52' aria-hidden='true'>"
+    + "<circle cx='26' cy='26' r='21' fill='rgba(20,34,64,.85)'/>"
+    + "<path d='M26 5 A21 21 0 0 " + outer + " 26 47 A" + rx.toFixed(1) + " 21 0 0 " + sweep + " 26 5 Z' fill='#f6eed6'/>"
+    + "</svg>";
+}
+function hootieOwlSVG(stageId){
+  /* Bold cartoon style after Jasmine's reference: thick black outlines,
+     flat colours, huge eyes with gold rings, ear tufts, orange feet
+     gripping a leafy branch. Witch hat seated between the tufts.
+     Owlet: no hat, smaller tufts, even bigger eyes. */
+  const ink = "#171208", brown = "#7e4b22", cream = "#fef1da",
+        belly = "#f4e2c0", orange = "#f59b23";
+  const owlet = stageId === "owlet";
+  const eyeR = owlet ? 23 : 20.5, ringR = eyeR + 2.6;
+  const eye = cx=> "<g class='owl-eye'><circle cx='" + cx + "' cy='107' r='" + ringR + "' fill='#eda921'/>"
+    + "<circle cx='" + cx + "' cy='107' r='" + eyeR + "' fill='#100b06'/>"
+    + "<circle cx='" + (cx + 7) + "' cy='99' r='7' fill='#fff'/>"
+    + "<circle cx='" + (cx + 11.5) + "' cy='112' r='3' fill='#fff'/></g>";
+  const tufts = owlet
+    ? "<path d='M102 72 C86 58 62 48 38 45 C47 63 64 77 86 83 C95 81 101 77 102 72 Z' fill='" + belly + "' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>"
+    + "<path d='M98 72 C114 58 138 48 162 45 C153 63 136 77 114 83 C105 81 99 77 98 72 Z' fill='" + belly + "' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>"
+    : "<path d='M102 70 C82 52 54 40 24 36 C34 58 54 76 82 84 C92 82 100 77 102 70 Z' fill='" + belly + "' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>"
+    + "<path d='M98 70 C118 52 146 40 176 36 C166 58 146 76 118 84 C108 82 100 77 98 70 Z' fill='" + belly + "' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>";
+  const bellyDash = [[78,170],[96,176],[114,170],[70,188],[88,194],[106,190],[124,186],[82,204],[102,206],[120,202]]
+    .map(p=> "<path d='M" + p[0] + " " + p[1] + " l0 7' stroke='#96622f' stroke-width='4.4' stroke-linecap='round'/>").join("");
+  const wingDashL = [[47,132],[42,154],[50,176],[58,150]]
+    .map(p=> "<path d='M" + p[0] + " " + p[1] + " l0 7' stroke='" + belly + "' stroke-width='4.4' stroke-linecap='round'/>").join("");
+  const wingDashR = [[153,132],[158,154],[150,176],[142,150]]
+    .map(p=> "<path d='M" + p[0] + " " + p[1] + " l0 7' stroke='" + belly + "' stroke-width='4.4' stroke-linecap='round'/>").join("");
+  const foot = fx=> "<path d='M" + (fx - 17) + " 216 C" + (fx - 18) + " 202 " + (fx - 8) + " 197 " + (fx - 4) + " 204 C" + (fx - 1) + " 197 " + (fx + 5) + " 197 " + (fx + 7) + " 204 C" + (fx + 12) + " 198 " + (fx + 18) + " 204 " + (fx + 17) + " 216 C" + (fx + 12) + " 222 " + (fx + 8) + " 216 " + (fx + 4) + " 222 C" + fx + " 216 " + (fx - 4) + " 222 " + (fx - 8) + " 216 C" + (fx - 12) + " 222 " + (fx - 17) + " 216 Z' fill='" + orange + "' stroke='" + ink + "' stroke-width='4.5' stroke-linejoin='round'/>";
+  const hat = owlet ? "" : "<g class='owl-hat' transform='rotate(-6 100 54)'>"
+    + "<ellipse cx='100' cy='54' rx='45' ry='10.5' fill='#22355e' stroke='" + ink + "' stroke-width='5'/>"
+    + "<path d='M71 52 C74 27 86 9 110 0 C103 9 108 18 119 25 C129 32 132 41 131 52 Q101 59 71 52 Z' fill='#2b4470' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>"
+    + "<path d='M71.5 43 Q101 50.5 131 43 L131.3 52 Q101 59 70.7 52 Z' fill='#d9a83c' stroke='" + ink + "' stroke-width='3.5' stroke-linejoin='round'/>"
+    + "<path d='M95 13 C88.5 19.5 88.5 28.5 95 34.5 C89.5 29.5 89.5 19 95 13 Z' fill='#f2d67c'/>"
+    + "<circle cx='83' cy='28' r='2.6' fill='#f2d67c'/><circle cx='112' cy='32' r='2.2' fill='#f2d67c'/></g>";
+  return "<svg viewBox='0 0 200 240' role='img' aria-label='Hootie the barn owl'><g class='owl-breathe'>"
+    + "<path d='M100 54 C144 54 171 90 171 139 C171 187 143 214 100 214 C57 214 29 187 29 139 C29 90 56 54 100 54 Z' fill='" + brown + "' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>"
+    + "<ellipse cx='100' cy='172' rx='48' ry='42' fill='" + belly + "' stroke='" + ink + "' stroke-width='4.5'/>" + bellyDash
+    + "<g class='owl-wing-l'><path d='M56 96 C32 118 26 164 40 201 C46 213 60 212 65 200 C74 168 72 124 62 100 Z' fill='" + brown + "' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>" + wingDashL + "</g>"
+    + "<g class='owl-wing-r'><path d='M144 96 C168 118 174 164 160 201 C154 213 140 212 135 200 C126 168 128 124 138 100 Z' fill='" + brown + "' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>" + wingDashR + "</g>"
+    + "<ellipse cx='100' cy='218' rx='46' ry='5' fill='rgba(5,10,25,.30)'/>"
+    + foot(77) + foot(123)
+    + "<g class='owl-head'>" + tufts
+    + "<path d='M100 80 C111 65 130 60 144 69 C161 80 166 101 158 120 C148 143 126 155 100 155 C74 155 52 143 42 120 C34 101 39 80 56 69 C70 60 89 65 100 80 Z' fill='" + cream + "' stroke='" + ink + "' stroke-width='5' stroke-linejoin='round'/>"
+    + eye(71) + eye(129)
+    + "<path d='M86 119 Q100 111 114 119 Q109 134 100 140 Q91 134 86 119 Z' fill='" + orange + "' stroke='" + ink + "' stroke-width='4.5' stroke-linejoin='round'/>"
+    + hat + "</g></g></svg>";
+}
+function hootieFoodIcon(id){
+  const icons = {
+    vole:"<ellipse cx='24' cy='29' rx='15' ry='10' fill='#8a7a66'/><circle cx='33' cy='21' r='5' fill='#9a8a74'/><circle cx='33' cy='21' r='2.2' fill='#c9b8a0'/><circle cx='36' cy='27' r='1.8' fill='#2a1c10'/><path d='M10 32 Q3 34 3 39' stroke='#a08a72' stroke-width='2.4' fill='none' stroke-linecap='round'/>",
+    moth:"<ellipse cx='15' cy='22' rx='11' ry='7' fill='#d9c9a8' transform='rotate(-28 15 22)'/><ellipse cx='33' cy='22' rx='11' ry='7' fill='#d9c9a8' transform='rotate(28 33 22)'/><ellipse cx='24' cy='28' rx='4' ry='10' fill='#8a6f4a'/><circle cx='24' cy='16' r='4' fill='#8a6f4a'/><path d='M21 13 Q16 6 11 5 M27 13 Q32 6 37 5' stroke='#8a6f4a' stroke-width='2' fill='none' stroke-linecap='round'/><circle cx='13' cy='21' r='2.4' fill='#c9a24d'/><circle cx='35' cy='21' r='2.4' fill='#c9a24d'/>",
+    starberry:"<circle cx='24' cy='29' r='13' fill='#7a4a72'/><circle cx='19' cy='24' r='4' fill='#9a6a92' opacity='.8'/><path d='M24 16 Q24 10 29 7 Q30 13 26 16 Z' fill='#3f6a4a'/><path d='M37 8 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6 Z' fill='#e3c878'/>",
+    tea:"<path d='M10 20 L38 20 L35 36 Q24 40 13 36 Z' fill='#548aa3'/><ellipse cx='24' cy='20' rx='14' ry='3.4' fill='#8fb8dd'/><path d='M38 24 Q45 25 43 31 Q41 35 36 34' stroke='#548aa3' stroke-width='3' fill='none'/><path d='M18 14 Q16 10 18 6 M27 14 Q25 10 27 6' stroke='#b9cbdc' stroke-width='2.4' fill='none' stroke-linecap='round'/><ellipse cx='24' cy='41' rx='15' ry='2.6' fill='#c9a24d'/>",
+    melon:"<path d='M7 16 Q24 44 41 16 Q24 24 7 16 Z' fill='#7d9a5e'/><path d='M10.5 17.5 Q24 39 37.5 17.5 Q24 24 10.5 17.5 Z' fill='#f0dc9a'/><circle cx='19' cy='24' r='1.7' fill='#8a6f4a'/><circle cx='26' cy='27' r='1.7' fill='#8a6f4a'/><circle cx='31' cy='22' r='1.7' fill='#8a6f4a'/>",
+    cake:"<rect x='10' y='26' width='28' height='13' rx='2.5' fill='#e8c9d4'/><path d='M10 30 Q15 35 20 30 Q25 35 30 30 Q35 35 38 30 L38 26 L10 26 Z' fill='#fdf3df'/><rect x='22.6' y='13' width='2.8' height='10' fill='#c9a24d'/><path d='M24 6 Q27 10 24 13 Q21 10 24 6 Z' fill='#e3a84d'/><circle cx='15' cy='24' r='3' fill='#a84a5e'/><circle cx='33' cy='24' r='3' fill='#a84a5e'/>"
+  };
+  return "<svg viewBox='0 0 48 48' aria-hidden='true'>" + (icons[id] || icons.vole) + "</svg>";
+}
+function hootieSceneHTML(h, now, line){
+  const phase = hootiePhase(now);
+  const stage = hootieStage(h, now);
+  const away = hootieAway(h, now);
+  const firs = "<svg class='hootie-firs' viewBox='0 0 400 90' preserveAspectRatio='none' aria-hidden='true'>"
+    + "<path d='M0 90 L0 62 L14 30 L24 58 L36 22 L48 56 L60 34 L72 60 L86 18 L98 54 L112 36 L124 62 L140 26 L152 58 L166 40 L178 64 L194 30 L206 56 L220 38 L232 62 L248 20 L260 54 L274 34 L286 60 L300 28 L312 56 L326 40 L338 62 L354 24 L366 56 L378 36 L390 58 L400 44 L400 90 Z' fill='rgba(8,18,38,.72)'/></svg>";
+  const leaf = (x, y, r)=> "<ellipse cx='" + x + "' cy='" + y + "' rx='11' ry='5.5' fill='#86b32e' stroke='#171208' stroke-width='2.5' transform='rotate(" + r + " " + x + " " + y + ")'/>";
+  const branch = "<svg class='hootie-branch' viewBox='0 0 320 44' aria-hidden='true'>"
+    + "<path d='M4 30 Q110 16 210 22 Q280 26 316 14 L314 24 Q250 36 170 34 Q80 32 6 40 Z' fill='#6b4423' stroke='#171208' stroke-width='3' stroke-linejoin='round'/>"
+    + leaf(40, 36, 55) + leaf(78, 38, 75) + leaf(246, 36, 60) + leaf(284, 30, 35)
+    + leaf(300, 12, -40) + leaf(24, 20, -30) + "</svg>";
+  const vole = "<svg class='hootie-vole' viewBox='0 0 60 36' aria-hidden='true'>"
+    + "<path d='M8 26 Q4 14 16 10 Q34 4 46 12 Q54 17 50 25 Q44 32 28 31 Q12 30 8 26 Z' fill='#7a6a58'/>"
+    + "<circle cx='44' cy='15' r='2' fill='#2a1c10'/><circle cx='38' cy='9' r='4.5' fill='#8a7a66'/>"
+    + "<path d='M9 25 Q0 27 1 32' stroke='#a08a72' stroke-width='2.6' fill='none' stroke-linecap='round'/></svg>";
+  const feather = "<svg class='hootie-feather' viewBox='0 0 40 70' aria-hidden='true'>"
+    + "<path d='M30 4 C14 12 8 32 12 54 Q20 34 34 22 Q36 12 30 4 Z' fill='#e9dcc2' stroke='#c9a24d' stroke-width='1.6'/>"
+    + "<path d='M29 8 Q20 32 13 62' stroke='#b98a52' stroke-width='2' fill='none'/></svg>";
+  return "<div class='hootie-scene phase-" + phase + " stage-" + stage.id + (h.sleeping ? " sleeping" : "") + (away ? " away" : "") + "' id='hootie-scene'>"
+    + "<div class='hootie-stars'></div>" + hootieMoonSVG(now) + firs + branch + vole + feather
+    + (away ? "" : "<button type='button' class='hootie-owl-wrap' id='hootie-owl' aria-label='Pet Hootie'>" + hootieOwlSVG(stage.id) + "</button>")
+    + "<div class='hootie-bubble' id='hootie-bubble'>" + esc(line) + "</div>"
+    + "<span class='hootie-zzz z1'>z</span><span class='hootie-zzz z2'>z</span><span class='hootie-zzz z3'>Z</span>"
+    + "</div>";
+}
+function hootieStatsHTML(h){
+  const row = (label, key, val)=> "<div class='hootie-stat'><span class='hs-label'>" + label + "</span>"
+    + "<span class='hs-track'><span class='hs-fill hs-" + key + "' style='display:block;width:" + Math.round(val) + "%'></span></span>"
+    + "<span class='hs-val'>" + Math.round(val) + "</span></div>";
+  return "<div class='hootie-stats' id='hootie-stats'>"
+    + row("Fullness", "fullness", h.fullness)
+    + row("Energy", "energy", h.energy)
+    + row("Mood", "mood", h.mood)
+    + row("Tidiness", "tidiness", h.tidiness)
+    + "</div>";
+}
+function hootieEffectsText(f){
+  const bits = [];
+  if(f.full) bits.push("+" + f.full + " fullness");
+  if(f.mood) bits.push("+" + f.mood + " mood");
+  if(f.energy) bits.push("+" + f.energy + " energy");
+  return bits.join(" · ");
+}
+function hootieWhen(t){
+  const d = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,day:"numeric",month:"short"}).format(new Date(t));
+  const tm = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(t));
+  return d + ", " + tm;
+}
+let hootieLineNow = "";
+let hootieTab = "pantry";
+VIEW_RENDER.hootie = function(el){
+  const now = Date.now();
+  let welcome = false;
+  if(!state.hootie){
+    state.hootie = {born:now, fullness:80, energy:85, mood:85, tidiness:90, sleeping:false,
+      lastTick:now, pets:0, drops:20, pantry:hootieStarterPantry(), diary:[], awayUntil:0, awayKind:"", stage:"owlet"};
+    hootieDiary(state.hootie, "Hootie moved into The Clearing. Hello, Jasmine.", now);
+    welcome = true;
+    saveNow();
+  }
+  const h = state.hootie;
+  const awayHours = hootieTick(now);
+  const stage = hootieStage(h, now);
+  if(h.stage && h.stage !== stage.id){
+    hootieDiary(h, stage.id === "young"
+      ? "Grew into a young owl. The witch hat fits now."
+      : "All grown. Hootie, in full.", now);
+    h.stage = stage.id;
+    saveNow();
+  } else if(!h.stage){ h.stage = stage.id; saveNow(); }
+  const away = hootieAway(h, now);
+  if(welcome) hootieLineNow = hootieLine("welcome");
+  else if(away) hootieLineNow = hootieAwayText(h, now);
+  else if(hootieReturnLine || !hootieLineNow) hootieLineNow = hootieGreeting(h, now, awayHours);
+  const dis = (h.sleeping || away) ? " disabled" : "";
+  const tabs = [["pantry","Pantry"],["shop","Shop"],["explore","Explore"],["diary","Diary"]];
+  el.innerHTML = viewHead(viewMeta("hootie"), "Hootie the barn owl lives here now — feed, play, preen, pat, nap, and send her exploring. Time passes gently; Hootie is always glad to see you.")
+    + "<div class='panel'>"
+    + "<div class='hootie-stage-line'>Day " + (hootieAgeDays(h, now) + 1) + " · " + stage.label + (h.pets ? " · " + h.pets + (h.pets === 1 ? " pet" : " pets") + " given" : "") + "</div>"
+    + hootieSceneHTML(h, now, hootieLineNow)
+    + hootieStatsHTML(h)
+    + "<div class='hootie-actions'>"
+    + "<button class='btn' id='hootie-feed'" + dis + ">Feed<span class='hs-sub'>a vole, her favourite</span></button>"
+    + "<button class='btn' id='hootie-play'" + dis + ">Play<span class='hs-sub'>chase the feather</span></button>"
+    + "<button class='btn' id='hootie-preen'" + dis + ">Preen<span class='hs-sub'>every feather in place</span></button>"
+    + "<button class='btn' id='hootie-pat'" + (away ? " disabled" : "") + ">Pat<span class='hs-sub'>gentle scritches</span></button>"
+    + "<button class='btn' id='hootie-nap'" + (away ? " disabled" : "") + ">" + (h.sleeping ? "Wake<span class='hs-sub'>gently, now</span>" : "Nap<span class='hs-sub'>tuck in on the branch</span>") + "</button>"
+    + "</div>"
+    + "<div class='small hootie-hint'>" + (away ? "The branch is empty for a little while. She will be back." : (h.sleeping ? "Hootie is napping. Energy comes back while asleep." : "Tap Hootie herself for a pet, too.")) + "</div>"
+    + "<div class='hootie-tabhead'><div class='folder-tabs hootie-tabs' role='tablist'>"
+    + tabs.map(t=>"<button class='ftab" + (hootieTab === t[0] ? " active" : "") + "' data-hootie-tab='" + t[0] + "' role='tab'>" + t[1] + "</button>").join("")
+    + "</div><span class='hootie-drops' id='hootie-drops'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M19 14.5 A8.5 8.5 0 1 1 9.5 5 A6.8 6.8 0 1 0 19 14.5 Z' fill='#c9a24d'/></svg><span id='hootie-drops-n'>" + h.drops + "</span>&nbsp;moon drops</span></div>"
+    + "<div class='hootie-tabbody' id='hootie-tab-body'></div>"
+    + "</div>";
+  const scene = el.querySelector("#hootie-scene");
+  const bubble = el.querySelector("#hootie-bubble");
+  function say(line){ hootieLineNow = line; if(bubble) bubble.textContent = line; }
+  function refreshStats(){
+    const box = el.querySelector("#hootie-stats");
+    if(box) box.outerHTML = hootieStatsHTML(state.hootie);
+    const dn = el.querySelector("#hootie-drops-n");
+    if(dn) dn.textContent = state.hootie.drops;
+  }
+  function act(cls, ms){
+    if(!scene) return;
+    scene.classList.remove("act-feed","act-play","act-preen","act-pet");
+    void scene.offsetWidth;
+    scene.classList.add(cls);
+    setTimeout(()=>{ if(scene) scene.classList.remove(cls); }, ms);
+  }
+  function hearts(n){
+    if(!scene) return;
+    for(let i = 0; i < n; i++){
+      const s = document.createElement("span");
+      s.className = "hootie-heart";
+      s.style.left = (42 + Math.random() * 18) + "%";
+      s.style.bottom = (52 + Math.random() * 10) + "%";
+      s.style.animationDelay = (i * 0.16) + "s";
+      s.innerHTML = "<svg viewBox='0 0 24 24' width='20' height='20'><path d='M12 21 C5 15 2 11 2 7.5 C2 4.5 4.5 2 7.5 2 C9.5 2 11.2 3.2 12 4.6 C12.8 3.2 14.5 2 16.5 2 C19.5 2 22 4.5 22 7.5 C22 11 19 15 12 21 Z' fill='#d3a3bc'/></svg>";
+      scene.appendChild(s);
+      setTimeout(()=>s.remove(), 2100 + i * 160);
+    }
+  }
+  const dim = (v, amt)=> hootieClamp(v + amt * (1 - v / 140));
+  function eatFood(food){
+    const hh = state.hootie;
+    if(hh.sleeping || hootieAway(hh, Date.now())) return;
+    hootieTick(Date.now());
+    if((hh.pantry[food.id] || 0) < 1) return;
+    if(food.full && hh.fullness > 92){ say(hootieLine("feedFull")); act("act-pet", 600); return; }
+    hh.pantry[food.id] -= 1;
+    if(food.full) hh.fullness = hootieClamp(hh.fullness + food.full);
+    if(food.mood) hh.mood = hootieClamp(hh.mood + food.mood);
+    if(food.energy) hh.energy = hootieClamp(hh.energy + food.energy);
+    hootieDiary(hh, "Ate a " + food.name.toLowerCase() + ". " + food.eat);
+    say(food.eat); act("act-feed", 1600); hearts(2);
+    hh.lastTick = Date.now(); saveNow(); refreshStats(); renderTabBody();
+  }
+  function renderTabBody(){
+    const hh = state.hootie;
+    const box = el.querySelector("#hootie-tab-body");
+    if(!box) return;
+    const now2 = Date.now();
+    const away2 = hootieAway(hh, now2);
+    if(hootieTab === "pantry"){
+      const bare = HOOTIE_FOODS.every(f=>!(hh.pantry[f.id] > 0));
+      box.innerHTML = "<h3>Pantry</h3><p class='small'>Snacks kept by the branch, ready when she is peckish.</p>"
+        + HOOTIE_FOODS.map(f=>{
+            const n = hh.pantry[f.id] || 0;
+            const dis2 = (n < 1 || hh.sleeping || away2) ? " disabled" : "";
+            return "<div class='hootie-item'><span class='hi-ic'>" + hootieFoodIcon(f.id) + "</span>"
+              + "<div class='hi-main'><div class='hi-name'>" + f.name + "</div>"
+              + "<div class='hi-meta'>" + hootieEffectsText(f) + " · " + f.note + "</div></div>"
+              + "<span class='hi-count'>×" + n + "</span>"
+              + "<button class='btn small' data-eat='" + f.id + "'" + dis2 + ">Eat</button></div>";
+          }).join("")
+        + (bare ? "<div class='hootie-empty-note'>The pantry is bare — the shop, or a flutter through the trees, will fix that.</div>" : "");
+      box.querySelectorAll("[data-eat]").forEach(b=>b.addEventListener("click", ()=>{
+        const f = HOOTIE_FOODS.find(x=>x.id === b.dataset.eat);
+        if(f) eatFood(f);
+      }));
+    } else if(hootieTab === "shop"){
+      box.innerHTML = "<h3>The Hollow Stump Shop</h3><p class='small'>Everything an owl could want, priced in moon drops. No debt, no hurry.</p>"
+        + HOOTIE_FOODS.map(f=>{
+            const dis2 = hh.drops < f.price ? " disabled" : "";
+            return "<div class='hootie-item'><span class='hi-ic'>" + hootieFoodIcon(f.id) + "</span>"
+              + "<div class='hi-main'><div class='hi-name'>" + f.name + "</div>"
+              + "<div class='hi-meta'>" + hootieEffectsText(f) + " · " + f.note + "</div></div>"
+              + "<span class='hi-count'>" + f.price + " drops</span>"
+              + "<button class='btn small' data-buy='" + f.id + "'" + dis2 + ">Buy</button></div>";
+          }).join("");
+      box.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click", ()=>{
+        const hh2 = state.hootie;
+        const f = HOOTIE_FOODS.find(x=>x.id === b.dataset.buy);
+        if(!f) return;
+        if(hh2.drops < f.price){ say(hootieLine("cantAfford")); return; }
+        hh2.drops -= f.price;
+        hh2.pantry[f.id] = (hh2.pantry[f.id] || 0) + 1;
+        hootieDiary(hh2, "Bought a " + f.name.toLowerCase() + " from the Hollow Stump Shop.");
+        say("One " + f.name.toLowerCase() + ", tucked into the pantry.");
+        saveNow(); refreshStats(); renderTabBody();
+      }));
+    } else if(hootieTab === "explore"){
+      box.innerHTML = "<h3>Explore</h3><p class='small'>Hootie flies out and brings back moon drops, and sometimes a snack for the pantry. She needs a little energy and a not-empty tummy to set off.</p>"
+        + (away2 ? "<div class='hootie-empty-note' id='hootie-away-note'>" + esc(hootieAwayText(hh, now2)) + "</div>" : "")
+        + HOOTIE_TRIPS.map(t=>{
+            const dis2 = (away2 || hh.sleeping) ? " disabled" : "";
+            return "<div class='hootie-item'><span class='hi-ic'><svg viewBox='0 0 48 48' aria-hidden='true'><path d='M6 34 Q18 18 30 22 Q24 26 24 31 Q32 24 42 26 Q32 30 28 38 Q16 40 6 34 Z' fill='#8fb8dd'/><circle cx='38' cy='12' r='4' fill='#e3c878'/></svg></span>"
+              + "<div class='hi-main'><div class='hi-name'>" + t.name + "</div>"
+              + "<div class='hi-meta'>About " + t.mins + " min · brings home " + t.drops[0] + "–" + t.drops[1] + " moon drops, sometimes a snack · " + t.note + "</div></div>"
+              + "<button class='btn small' data-trip='" + t.id + "'" + dis2 + ">Set off</button></div>";
+          }).join("");
+      box.querySelectorAll("[data-trip]").forEach(b=>b.addEventListener("click", ()=>{
+        const hh2 = state.hootie;
+        const t = HOOTIE_TRIPS.find(x=>x.id === b.dataset.trip);
+        if(!t || hh2.sleeping || hootieAway(hh2, Date.now())) return;
+        hootieTick(Date.now());
+        if(hh2.energy < 30){ say(hootieLine("exploreTired")); return; }
+        if(hh2.fullness < 20){ say(hootieLine("exploreHungry")); return; }
+        hh2.awayUntil = Date.now() + t.mins * 60000;
+        hh2.awayKind = t.id;
+        hootieDiary(hh2, "Set off on a " + t.name.toLowerCase() + ".");
+        hootieLineNow = t.go;
+        hh2.lastTick = Date.now(); saveNow();
+        renderView("hootie");
+      }));
+    } else {
+      box.innerHTML = "<h3>Hootie's Diary</h3><p class='small'>Her days on the branch, as they happened.</p>"
+        + (hh.diary.length
+            ? hh.diary.map(e=>"<div class='hootie-diary-entry'><span class='hd-when'>" + esc(hootieWhen(e.t)) + "</span><span>" + esc(e.text) + "</span></div>").join("")
+            : "<div class='hootie-empty-note'>Nothing written yet. The first page is waiting.</div>");
+    }
+  }
+  el.querySelectorAll("[data-hootie-tab]").forEach(b=>b.addEventListener("click", ()=>{
+    hootieTab = b.dataset.hootieTab;
+    el.querySelectorAll("[data-hootie-tab]").forEach(x=>x.classList.toggle("active", x === b));
+    renderTabBody();
+  }));
+  renderTabBody();
+  const feedBtn = el.querySelector("#hootie-feed");
+  if(feedBtn) feedBtn.addEventListener("click", ()=>{
+    const hh = state.hootie; if(hh.sleeping || hootieAway(hh, Date.now())) return;
+    if((hh.pantry.vole || 0) > 0){ eatFood(HOOTIE_FOODS[0]); return; }
+    say(hootieLine("noVole"));
+    hootieTab = "pantry";
+    el.querySelectorAll("[data-hootie-tab]").forEach(x=>x.classList.toggle("active", x.dataset.hootieTab === "pantry"));
+    renderTabBody();
+    const tb = el.querySelector("#hootie-tab-body");
+    if(tb) tb.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+  const playBtn = el.querySelector("#hootie-play");
+  if(playBtn) playBtn.addEventListener("click", ()=>{
+    const hh = state.hootie; if(hh.sleeping || hootieAway(hh, Date.now())) return;
+    hootieTick(Date.now());
+    const tired = hh.energy < 30;
+    hh.mood = dim(hh.mood, tired ? 8 : 18);
+    hh.energy = hootieClamp(hh.energy - 6);
+    hh.tidiness = hootieClamp(hh.tidiness - 2);
+    hootieDiary(hh, tired ? "A short, sleepy game of feather-chase." : "Chased the feather. Victorious, obviously.");
+    say(hootieLine(tired ? "playTired" : "play")); act("act-play", 2200); hearts(3);
+    hh.lastTick = Date.now(); saveNow(); refreshStats();
+    if(hootieTab === "diary") renderTabBody();
+  });
+  const preenBtn = el.querySelector("#hootie-preen");
+  if(preenBtn) preenBtn.addEventListener("click", ()=>{
+    const hh = state.hootie; if(hh.sleeping || hootieAway(hh, Date.now())) return;
+    hootieTick(Date.now());
+    hh.tidiness = dim(hh.tidiness, 46); hh.mood = dim(hh.mood, 4);
+    hootieDiary(hh, "Preened until every feather sat just so.");
+    say(hootieLine("preen")); act("act-preen", 1700); hearts(2);
+    hh.lastTick = Date.now(); saveNow(); refreshStats();
+    if(hootieTab === "diary") renderTabBody();
+  });
+  const napBtn = el.querySelector("#hootie-nap");
+  if(napBtn) napBtn.addEventListener("click", ()=>{
+    const hh = state.hootie;
+    if(hootieAway(hh, Date.now())) return;
+    hootieTick(Date.now());
+    hh.sleeping = !hh.sleeping;
+    hootieDiary(hh, hh.sleeping ? "Tucked in for a nap on the branch." : "Woke up, blinked twice, ready for the day.");
+    hh.lastTick = Date.now(); saveNow();
+    hootieLineNow = hh.sleeping ? hootieLine("nap") : hootieLine("wake");
+    renderView("hootie");
+  });
+  function patHootie(){
+    const hh = state.hootie;
+    if(hootieAway(hh, Date.now())) return;
+    hootieTick(Date.now());
+    hh.pets += 1;
+    hh.mood = dim(hh.mood, hh.sleeping ? 1.5 : 4);
+    if(hh.pets % 10 === 0) hootieDiary(hh, hh.pets + " pets given. A very loved owl.");
+    say(hootieLine(hh.sleeping ? "petSleep" : "pet"));
+    if(!hh.sleeping){ act("act-pet", 650); hearts(3); }
+    try{ if(navigator.vibrate) navigator.vibrate(15); }catch(e){}
+    hh.lastTick = Date.now(); saveNow(); refreshStats();
+    if(hootieTab === "diary" && hh.pets % 10 === 0) renderTabBody();
+  }
+  const patBtn = el.querySelector("#hootie-pat");
+  if(patBtn) patBtn.addEventListener("click", patHootie);
+  const owlBtn = el.querySelector("#hootie-owl");
+  if(owlBtn) owlBtn.addEventListener("click", patHootie);
+  /* Idle sway + a slow refresh, only while this view is active. The
+     refresh also lands an explore return and updates the countdown. */
+  let alive = true, lastRefresh = Date.now();
+  const owlWrap = el.querySelector(".hootie-owl-wrap");
+  function frame(t){
+    const view = scene ? scene.closest(".view") : null;
+    if(!alive || !scene || !scene.isConnected || !view || !view.classList.contains("active")){ alive = false; return; }
+    requestAnimationFrame(frame);
+    if(document.hidden) return;
+    if(owlWrap && !scene.classList.contains("act-play") && !scene.classList.contains("act-pet")){
+      const sway = Math.sin(t / 2600) * 1.1;
+      owlWrap.style.transform = "translateX(-50%) rotate(" + sway.toFixed(2) + "deg)";
+    }
+    if(Date.now() - lastRefresh > 15000){
+      lastRefresh = Date.now();
+      const wasAway = hootieAway(state.hootie, Date.now());
+      hootieTick(Date.now());
+      if(wasAway && !hootieAway(state.hootie, Date.now())){ renderView("hootie"); return; }
+      if(wasAway){
+        say(hootieAwayText(state.hootie, Date.now()));
+        const note = el.querySelector("#hootie-away-note");
+        if(note) note.textContent = hootieAwayText(state.hootie, Date.now());
+      }
+      refreshStats();
+    }
+  }
+  requestAnimationFrame(frame);
 };
 
 /* ---- Sync with Hootie ---- */
